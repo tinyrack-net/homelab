@@ -15,6 +15,7 @@ data:
       "client": {
         "allowed_origins": ["*"],
         "enable_logging": true,
+        "log_retention_days": 30,
         "enforce_auth_on_inference": true
       },
       "config_store": {
