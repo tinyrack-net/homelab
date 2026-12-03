@@ -18,6 +18,9 @@ spec:
       terminationGracePeriodSeconds: 30
       securityContext:
         fsGroup: 1000
+        # Skip the recursive chown of the data volume (thousands of small
+        # npm/uv cache files) when its root already has the right group.
+        fsGroupChangePolicy: OnRootMismatch
         runAsUser: 1000
         runAsNonRoot: true
         seccompProfile:
