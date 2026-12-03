@@ -161,7 +161,7 @@ spec:
               memory: 256Mi
             limits:
               cpu: 2
-              memory: 3Gi
+              memory: 8Gi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
