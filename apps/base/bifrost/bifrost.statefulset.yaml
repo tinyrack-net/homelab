@@ -87,6 +87,10 @@ spec:
               value: "8080"
             - name: APP_DIR
               value: "/app/data"
+            # Heap profiling for the OOM investigation. Binds to 127.0.0.1 only
+            # (reach it with kubectl exec); remove once the cause is fixed.
+            - name: BIFROST_PPROF_PORT
+              value: "6060"
             - name: PATH
               value: "/tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
             - name: LD_LIBRARY_PATH
