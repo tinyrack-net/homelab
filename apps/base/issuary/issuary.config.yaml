@@ -14,6 +14,12 @@ database:
   user: ${ISSUARY_DATABASE_USER}
   password: ${ISSUARY_DATABASE_PASSWORD}
   name: issuary
+  # TLS without CA verification, like the other in-cluster CNPG clients.
+  # Pinning the CNPG CA (NODE_EXTRA_CA_CERTS) broke the app on every CA
+  # rotation: Node reads the CA once at startup and kept the expired one.
+  driver_options:
+    ssl:
+      rejectUnauthorized: false
 
 security:
   session_secret: ${ISSUARY_SESSION_SECRET}

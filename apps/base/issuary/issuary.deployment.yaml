@@ -54,8 +54,6 @@ spec:
               value: parentbased_always_on
             - name: OTEL_SDK_DISABLED
               value: "false"
-            - name: NODE_EXTRA_CA_CERTS
-              value: /etc/issuary/database-ca/ca.crt
             - name: ISSUARY_DATABASE_USER
               valueFrom:
                 secretKeyRef:
@@ -78,9 +76,6 @@ spec:
               mountPath: /config/config.yaml
               subPath: config.yaml
               readOnly: true
-            - name: database-ca
-              mountPath: /etc/issuary/database-ca
-              readOnly: true
           livenessProbe:
             httpGet:
               path: /api/health/live
@@ -101,9 +96,3 @@ spec:
         - name: config
           configMap:
             name: issuary-config
-        - name: database-ca
-          secret:
-            secretName: issuary-database-cluster-ca
-            items:
-              - key: ca.crt
-                path: ca.crt
