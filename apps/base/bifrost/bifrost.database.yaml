@@ -58,8 +58,9 @@ spec:
         requests:
           # Bifrost's PostgreSQL log store keeps growing (no retention); a single
           # relation filled the 40Gi volume on 2026-11-28 and CNPG refused to
-          # start PostgreSQL for lack of WAL space.
-          storage: 80Gi
+          # start PostgreSQL for lack of WAL space. It filled 80Gi again on
+          # 2026-12-08 despite log_retention_days=14.
+          storage: 160Gi
       storageClassName: longhorn-strict-local
       volumeMode: Filesystem
   enableSuperuserAccess: true
