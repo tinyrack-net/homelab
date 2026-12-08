@@ -16,6 +16,7 @@ data:
         "allowed_origins": ["*"],
         "enable_logging": true,
         "log_retention_days": 14,
+        "disable_content_logging": true,
         "enforce_auth_on_inference": true
       },
       "config_store": {
