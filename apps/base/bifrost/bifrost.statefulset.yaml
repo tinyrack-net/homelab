@@ -122,7 +122,7 @@ spec:
           # Stdio MCP clients (registered in the admin UI) inherit this env and
           # list variable names only in their `envs`, so no credential is
           # stored in the config store (e.g. PERSONAL_DB_PASSWORD for
-          # dbhub_personal).
+          # dbhub_personal, VSTUDIO_TOKEN for vstudio_vivident).
           envFrom:
             - secretRef:
                 name: bifrost-mcp-secrets

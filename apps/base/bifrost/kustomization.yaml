@@ -29,6 +29,12 @@ resources:
 #      /etc/bifrost-mcp/dbhub/<name>.toml, envs ["<NAME>_DB_PASSWORD"] (name
 #      only, the value comes from the container env), code mode on. Then add
 #      the client to the virtual MCPs that should see it.
+#
+# Other stdio clients that read a credential from bifrost-mcp-secrets:
+#   - vstudio_vivident: command npx, args -y vstudio-mcp@<version>, envs
+#     ["VSTUDIO_URL=https://vstudio.synrz.com", "VSTUDIO_TOKEN"]. The token is a
+#     manual token issued at https://vstudio.synrz.com/settings/tokens
+#     (vivident intranet, reached through the vivident-intranet egress rule).
 configMapGenerator:
   - name: bifrost-mcp-dbhub
     namespace: bifrost-system
