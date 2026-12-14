@@ -7,7 +7,7 @@ spec:
   chart:
     spec:
       chart: redis-operator
-      version: "0.27.0"
+      version: "0.28.0"
       sourceRef:
         kind: HelmRepository
         name: ot-container-kit-repository
@@ -18,7 +18,7 @@ spec:
   install:
     crds: CreateReplace
   upgrade:
-    # 0.27.0 changed the Redis, RedisCluster, and RedisReplication CRDs.
+    # 0.27.0 and 0.28.0 changed the operator CRDs.
     crds: CreateReplace
   values:
     resources:
