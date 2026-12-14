@@ -32,7 +32,7 @@ spec:
         # node, its runtime libraries and the pinned npm packages, copied into
         # the gcloud CLI image (which ships no node).
         - name: init-tools
-          image: docker.io/library/node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+          image: docker.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
           command:
             - sh
             - -c
@@ -64,7 +64,7 @@ spec:
         # supergateway exposes the stdio gcloud MCP over Streamable HTTP at
         # /mcp and requires the shared API key (Bearer or X-API-Key).
         - name: gcp-mcp
-          image: gcr.io/google.com/cloudsdktool/google-cloud-cli:593.0.0-alpine@sha256:269c3ae5175a900ea6be98322dcc65d4cb1499ec9f8f262d19bbd128c6a898c8
+          image: gcr.io/google.com/cloudsdktool/google-cloud-cli:595.0.0-alpine@sha256:1c4f909980db18d97fef6a0891d0244c2a9d4aaefa38e66fc7f146ea293d67ec
           imagePullPolicy: IfNotPresent
           command:
             - node

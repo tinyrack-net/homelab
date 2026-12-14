@@ -43,7 +43,7 @@ spec:
               mountPath: /app/data
         # Official Node.js Alpine image provides node and npx
         - name: init-tools-node
-          image: docker.io/library/node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+          image: docker.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
           command:
             - sh
             - -c
@@ -62,7 +62,7 @@ spec:
               mountPath: /tools
         # Official Astral uv Alpine image provides uv and uvx
         - name: init-tools-uv
-          image: ghcr.io/astral-sh/uv:alpine@sha256:788c243c482a0b16ef0e05c6e5bf7e4c2ba7f2e7ec04f05eb758a28607cfb652
+          image: ghcr.io/astral-sh/uv:alpine@sha256:14d8fbfc2f3c249911943790d7f287b1e13ca0dd7589fde92ff869898ce58b08
           command:
             - sh
             - -c
