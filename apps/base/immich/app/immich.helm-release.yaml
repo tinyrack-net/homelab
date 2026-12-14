@@ -13,10 +13,15 @@ spec:
     kind: OCIRepository
     name: immich-repository
     namespace: flux-system
+  # The chart's values.schema.json $refs the bjw-s common schema by URL, and
+  # Helm >= 4.3.3 (helm-controller 1.7.3 / Flux 2.10.2) refuses external
+  # schema refs (helm/helm#33046). Drop this once the chart vendors the schema.
   install:
+    disableSchemaValidation: true
     remediation:
       retries: 0
   upgrade:
+    disableSchemaValidation: true
     remediation:
       retries: 0
   valuesFrom:
