@@ -229,6 +229,31 @@ defaultDashboards:
       enabled: false
     node-exporter-full:
       enabled: false
+    # Chart 0.100 disables these kube-prometheus dashboards by default; keep the
+    # Linux/Kubernetes ones that have data here. Windows, AIX, Darwin and
+    # Prometheus-server dashboards stay off because nothing populates them.
+    k8s-resources-cluster:
+      enabled: true
+    k8s-resources-namespace:
+      enabled: true
+    k8s-resources-node:
+      enabled: true
+    k8s-resources-nodes-overview:
+      enabled: true
+    k8s-resources-pod:
+      enabled: true
+    k8s-resources-workload:
+      enabled: true
+    k8s-resources-workloads-namespace:
+      enabled: true
+    node-cluster-rsrc-use:
+      enabled: true
+    node-rsrc-use:
+      enabled: true
+    nodes:
+      enabled: true
+    persistentvolumesusage:
+      enabled: true
   sources:
     node-exporter-full:
       enabled: false
