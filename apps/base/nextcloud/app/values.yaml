@@ -1,4 +1,4 @@
-# Nextcloud 9.4.5 (appVersion 35.0.3) - Apache flavor
+# Nextcloud 9.4.6 (appVersion 35.0.3) - Apache flavor, image pinned to 35.0.4
 # Files live in VersityGW S3 (primary object storage); the PVC keeps app code,
 # config.php, instanceid, apps and themes only.
 
@@ -6,10 +6,10 @@ replicaCount: 1
 
 # Pin the image by digest. Docker Official Images rebuild the same tag when
 # the PHP base image gets security fixes, and with IfNotPresent a bare tag never
-# picks those rebuilds up. This digest is the 2026-11-17 pin of
-# 35.0.3-apache.
+# picks those rebuilds up. This digest is the 2026-12-14 pin of
+# 35.0.4-apache.
 image:
-  tag: 35.0.3-apache@sha256:8a7a65b8bae82a79568fec2ed9cf3e374a1944eda2a22ebe130d79463336fee3
+  tag: 35.0.4-apache@sha256:f5c16074b7ddf0b82f2a66083470067198480dfdf20eb3026b832cb0b70922f0
 
 nextcloud:
   host: cloud.winetree94.com

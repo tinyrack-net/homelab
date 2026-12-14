@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: nextcloud-mcp-server
-      version: "0.105.23"
+      version: "0.107.13"
       sourceRef:
         kind: HelmRepository
         name: nextcloud-mcp-repository
@@ -21,8 +21,8 @@ spec:
     - kustomize:
         images:
           - name: ghcr.io/cbcoutinho/nextcloud-mcp-server
-            newTag: 0.210.0
-            digest: sha256:99d856383ec23dca9bf25923b9621ae067b5e2b12829780dfa47c630afd4ab6d
+            newTag: 0.266.1
+            digest: sha256:420b80dc271f8018ce2236b9e0c1f8840b060ce55907ef34116ac95b4607456c
   valuesFrom:
     - kind: ConfigMap
       name: nextcloud-mcp-values
