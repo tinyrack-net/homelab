@@ -1,0 +1,15 @@
+# K3s v1.37.3 ships the packaged gateway-api-crd HelmChart with both
+# takeOwnership and forceConflicts. takeOwnership forces client-side apply, and
+# Helm rejects --force-conflicts without server-side apply, so the chart loops
+# on "forceConflicts enabled when serverSideApply disabled" (k3s-io/k3s#15101).
+# Keep failurePolicy: retry explicitly: the HelmChartConfig default (reinstall)
+# would uninstall the chart and delete the Gateway API CRDs.
+# Remove once the packaged manifest is fixed upstream.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: gateway-api-crd
+  namespace: kube-system
+spec:
+  forceConflicts: false
+  failurePolicy: retry
