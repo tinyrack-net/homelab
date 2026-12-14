@@ -7,7 +7,7 @@ spec:
   chart:
     spec:
       chart: traefik
-      version: "42.4.0"
+      version: "43.3.0"
       sourceRef:
         kind: HelmRepository
         name: traefik-repository
@@ -15,6 +15,10 @@ spec:
   interval: 5m
   timeout: 5m
   releaseName: traefik-external
+  # This release owns the shared traefik.io CRDs; the chart only ships CRD
+  # updates in crds/, which Helm skips on upgrade unless told otherwise.
+  upgrade:
+    crds: CreateReplace
   valuesFrom:
     - kind: ConfigMap
       name: traefik-values
