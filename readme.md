@@ -314,8 +314,29 @@ Getting this backwards pins the wrong image without any error from Kubernetes.
     `middleware does not exist` in each Traefik pod's log and delete the
     affected pod.
   - The `crowdsec-agent` DaemonSet pod keeps its name across the reboot and its
-    init container fails with `user already exist`. Delete the pod, then remove
-    the stale entry with `cscli machines delete <old-pod-name>`.
+    init container fails with `user already exist`, or the pod sits in
+    `Unknown` with 0 ready. Delete the pod, then remove the stale entry with
+    `cscli machines delete <old-pod-name>`.
+  - The Traefik 404 can hit both `traefik-external` replicas at once, so every
+    public host returns 404 while intranet hosts work. The startup log that
+    would show `Plugins are disabled` may already be rotated away; check that
+    each pod logged `Plugins loaded.` and delete the ones that did not.
+  - Forgejo's `configure-gitea` init container syncs the `issuary` OAuth source
+    through the public `https://auth.winetree94.com` discovery URL. While the
+    external Traefik returns 404 it crash-loops, and keeps doing so after the
+    route recovers until its back-off expires. Delete the Forgejo pod once the
+    discovery URL returns 200.
+- Helm 4.3.3 (helm-controller 1.7.3, Flux 2.10.2) refuses external `$ref`s in a
+  chart's `values.schema.json` (helm/helm#33046). Charts built on the bjw-s
+  common library (immich) fail with `external schema $ref resolution is not
+  supported`; their HelmReleases set `disableSchemaValidation: true`. A
+  Kustomization stuck waiting on such a release does not pick up the fixed
+  revision until the release is reconciled, so patch the live HelmRelease too.
+- K3s v1.37.3 ships the packaged `gateway-api-crd` HelmChart with both
+  `takeOwnership` and `forceConflicts`, and its install job loops on
+  `forceConflicts enabled when serverSideApply disabled` (k3s-io/k3s#15101).
+  `infrastructure/base/k3s-upgrade/gateway-api-crd.helm-chart-config.yaml`
+  overrides it; drop it once a K3s release fixes the manifest.
 
 ## CNI migration
 
