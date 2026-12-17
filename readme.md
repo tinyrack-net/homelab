@@ -308,19 +308,17 @@ Getting this backwards pins the wrong image without any error from Kubernetes.
   `sendkey alt-sysrq-s` then `sendkey alt-sysrq-u` to sync and remount read-only,
   and wait for QEMU to exit before `qm start 101`. Take an etcd snapshot first.
   After the node is back, check two things a cold boot breaks:
-  - A Traefik pod that starts before egress works cannot download the CrowdSec
-    plugin (`Plugins are disabled`), so every `websecure` route on that pod
-    returns 404 while the other replica serves normally. Look for
-    `middleware does not exist` in each Traefik pod's log and delete the
-    affected pod.
+  - `traefik-external` loads the CrowdSec plugin from its
+    `fetch-crowdsec-plugin` init container, which retries until egress works,
+    so a pod no longer starts without the plugin. A pod stuck in `Init:0/1`
+    after a boot means the download still fails: check that init container's
+    log. (Before 2026-12, Traefik downloaded the plugin itself, started without
+    it when egress was not ready, and served 404 on every `websecure` route
+    while `/ping` stayed healthy.)
   - The `crowdsec-agent` DaemonSet pod keeps its name across the reboot and its
     init container fails with `user already exist`, or the pod sits in
     `Unknown` with 0 ready. Delete the pod, then remove the stale entry with
     `cscli machines delete <old-pod-name>`.
-  - The Traefik 404 can hit both `traefik-external` replicas at once, so every
-    public host returns 404 while intranet hosts work. The startup log that
-    would show `Plugins are disabled` may already be rotated away; check that
-    each pod logged `Plugins loaded.` and delete the ones that did not.
   - Forgejo's `configure-gitea` init container syncs the `issuary` OAuth source
     through the public `https://auth.winetree94.com` discovery URL. While the
     external Traefik returns 404 it crash-loops, and keeps doing so after the
