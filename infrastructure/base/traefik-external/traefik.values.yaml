@@ -4,12 +4,25 @@
 additionalArguments:
   - --entryPoints.websecure.transport.respondingTimeouts.readTimeout=0s
   - --entryPoints.websecure.transport.respondingTimeouts.idleTimeout=600s
-# CrowdSec bouncer (pinned). Downloaded from the Traefik plugin catalog at startup.
+# CrowdSec bouncer (pinned), loaded as a local plugin.
+#
+# A catalog plugin (experimental.plugins) is downloaded by Traefik itself at
+# startup. When that fails, e.g. on a cold boot before pod egress works,
+# Traefik starts anyway without the plugin, every websecure route that uses
+# edge-crowdsec returns 404, and /ping stays healthy, so nothing restarts it.
+# The fetch-crowdsec-plugin init container below downloads and verifies the
+# source instead and retries until it succeeds, so Traefik never starts
+# without the plugin. The plugin name stays "crowdsec" for the Middleware.
+# busybox wget does not validate TLS certificates, so the pinned sha256 is what
+# guarantees the source. To bump: change PLUGIN_VERSION and PLUGIN_SHA256 in the
+# init container (sha256 of the GitHub tag tarball).
 experimental:
-  plugins:
+  localPlugins:
     crowdsec:
       moduleName: github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
-      version: v1.8.1
+      mountPath: /plugins-local/src/github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
+      type: localPath
+      volumeName: crowdsec-plugin
 # LAPI key for the bouncer plugin (traefik.crowdsec-bouncer.secret.yaml).
 volumes:
   - name: crowdsec-bouncer
@@ -24,6 +37,56 @@ providers:
     ingressClass: "traefik-external"
 deployment:
   replicas: 2
+  additionalVolumes:
+    - name: crowdsec-plugin
+      emptyDir:
+        sizeLimit: 32Mi
+  initContainers:
+    - name: fetch-crowdsec-plugin
+      image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+      env:
+        - name: PLUGIN_VERSION
+          value: "1.8.1"
+        - name: PLUGIN_SHA256
+          value: 4d9a5cc702ef9aadeb00954ed2c8db7d09cadf26ddec9766ebb1238b47429757
+      command:
+        - sh
+        - -c
+        - |
+          set -u
+          url="https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin/archive/refs/tags/v${PLUGIN_VERSION}.tar.gz"
+          until wget -q -T 20 -O /tmp/plugin.tgz "$url" \
+            && echo "${PLUGIN_SHA256}  /tmp/plugin.tgz" | sha256sum -c -s; do
+            echo "plugin download failed, retrying in 5s"
+            sleep 5
+          done
+          rm -rf /plugin/* /plugin/.[!.]*
+          tar -xzf /tmp/plugin.tgz -C /plugin --strip-components=1
+          test -f /plugin/.traefik.yml
+          echo "crowdsec plugin v${PLUGIN_VERSION} ready"
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+        seccompProfile:
+          type: RuntimeDefault
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 200m
+          memory: 64Mi
+      volumeMounts:
+        - name: crowdsec-plugin
+          mountPath: /plugin
+        - name: tmp
+          mountPath: /tmp
   podLabels:
     observability.tinyrack.net/otlp-client: "true"
   podAnnotations:
