@@ -40,6 +40,8 @@ spec:
             - secretRef:
                 name: issuary-secrets
             - secretRef:
+                name: issuary-assistant
+            - secretRef:
                 name: issuary-grafana-oauth
           env:
             - name: OTEL_EXPORTER_OTLP_ENDPOINT

@@ -1,0 +1,104 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: assistant-database-backup-store-pg18
+  namespace: assistant-system
+spec:
+  configuration:
+    data:
+      compression: gzip
+    destinationPath: s3://tinyrack-homelab/apps/assistant/database-18
+    endpointURL: https://storage.intranet.winetree94.com
+    s3Credentials:
+      accessKeyId:
+        key: AWS_ACCESS_KEY_ID
+        name: tinyrack-homelab-s3-secret
+      region:
+        key: AWS_REGION
+        name: tinyrack-homelab-s3-secret
+      secretAccessKey:
+        key: AWS_SECRET_ACCESS_KEY
+        name: tinyrack-homelab-s3-secret
+    wal:
+      compression: gzip
+      maxParallel: 8
+  retentionPolicy: 30d
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: assistant-database-cluster
+  namespace: assistant-system
+spec:
+  bootstrap:
+    initdb:
+      database: core
+      owner: core
+      secret:
+        name: db-core
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-bookworm@sha256:6669f2fdbc344beb60d307e7aa0a343c510183ac49fd13db8d161d294ed5e141
+  instances: 1
+  plugins:
+  - isWALArchiver: true
+    name: barman-cloud.cloudnative-pg.io
+    parameters:
+      barmanObjectName: assistant-database-backup-store-pg18
+      serverName: assistant-database-pg18
+  storage:
+    pvcTemplate:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 2Gi
+      storageClassName: longhorn-strict-local
+      volumeMode: Filesystem
+  managed:
+    roles:
+    - name: hub
+      login: true
+      ensure: present
+      passwordSecret:
+        name: db-hub
+    - name: vault
+      login: true
+      ensure: present
+      passwordSecret:
+        name: db-vault
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: assistant-hub
+  namespace: assistant-system
+spec:
+  cluster:
+    name: assistant-database-cluster
+  name: hub
+  owner: hub
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: assistant-vault
+  namespace: assistant-system
+spec:
+  cluster:
+    name: assistant-database-cluster
+  name: vault
+  owner: vault
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: assistant-backup
+  namespace: assistant-system
+spec:
+  backupOwnerReference: self
+  cluster:
+    name: assistant-database-cluster
+  immediate: true
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+  schedule: 0 0 12 * * *

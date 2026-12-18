@@ -1,0 +1,373 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: assistant-core
+  namespace: assistant-system
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: assistant-system
+      app: core
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: traefik-external-system
+        app.kubernetes.io/name: traefik
+    toPorts:
+    - ports:
+      - port: '7000'
+        protocol: TCP
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: traefik-external-system
+        app.kubernetes.io/name: traefik
+    toPorts:
+    - ports:
+      - port: '8443'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: traefik-system
+        app.kubernetes.io/name: traefik
+    toPorts:
+    - ports:
+      - port: '8443'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: env-hub
+    toPorts:
+    - ports:
+      - port: '7100'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: vault
+    toPorts:
+    - ports:
+      - port: '7200'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: browser-hub
+    toPorts:
+    - ports:
+      - port: '7300'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        cnpg.io/cluster: assistant-database-cluster
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: assistant-env-hub
+  namespace: assistant-system
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: assistant-system
+      app: env-hub
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: core
+    toPorts:
+    - ports:
+      - port: '7100'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: sandbox
+    toPorts:
+    - ports:
+      - port: '7100'
+        protocol: TCP
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        cnpg.io/cluster: assistant-database-cluster
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: assistant-vault
+  namespace: assistant-system
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: assistant-system
+      app: vault
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: core
+    toPorts:
+    - ports:
+      - port: '7200'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: browser-hub
+    toPorts:
+    - ports:
+      - port: '7200'
+        protocol: TCP
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        cnpg.io/cluster: assistant-database-cluster
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: assistant-browser
+  namespace: assistant-system
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: assistant-system
+      app: browser
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: browser-hub
+    toPorts:
+    - ports:
+      - port: '9222'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: assistant-browser-hub
+  namespace: assistant-system
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: assistant-system
+      app: browser-hub
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: core
+    toPorts:
+    - ports:
+      - port: '7300'
+        protocol: TCP
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: vault
+    toPorts:
+    - ports:
+      - port: '7200'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: browser
+    toPorts:
+    - ports:
+      - port: '9222'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: assistant-sandbox
+  namespace: assistant-system
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: assistant-system
+      app: sandbox
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: env-hub
+    toPorts:
+    - ports:
+      - port: '7100'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: assistant-db
+  namespace: assistant-system
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:io.kubernetes.pod.namespace: assistant-system
+      cnpg.io/cluster: assistant-database-cluster
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: traefik-system
+        app.kubernetes.io/name: traefik
+    toPorts:
+    - ports:
+      - port: '8443'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        cnpg.io/cluster: assistant-database-cluster
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        cnpg.io/cluster: assistant-database-cluster
+    toPorts:
+    - ports:
+      - port: '8000'
+        protocol: TCP
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        cnpg.io/cluster: assistant-database-cluster
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        cnpg.io/cluster: assistant-database-cluster
+    toPorts:
+    - ports:
+      - port: '8000'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: cnpg-system
+    toPorts:
+    - ports:
+      - port: '8000'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: cnpg-system
+    toPorts:
+    - ports:
+      - port: '9187'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: core
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: env-hub
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: vault
+    toPorts:
+    - ports:
+      - port: '5432'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: assistant-traefik-system
+  namespace: traefik-system
+  labels:
+    networking.tinyrack.net/owner: assistant
+  annotations:
+    networking.tinyrack.net/hosts: storage.intranet.winetree94.com
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: traefik
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: core
+    toPorts:
+    - ports:
+      - port: '8443'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        cnpg.io/cluster: assistant-database-cluster
+    toPorts:
+    - ports:
+      - port: '8443'
+        protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: assistant-traefik-external-system
+  namespace: traefik-external-system
+  labels:
+    networking.tinyrack.net/owner: assistant
+  annotations:
+    networking.tinyrack.net/hosts: assistant.winetree94.com,auth.winetree94.com
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: traefik
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: core
+    toPorts:
+    - ports:
+      - port: '7000'
+        protocol: TCP
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: assistant-system
+        app: core
+    toPorts:
+    - ports:
+      - port: '8443'
+        protocol: TCP

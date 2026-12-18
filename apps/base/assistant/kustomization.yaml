@@ -1,0 +1,37 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- namespace.yaml
+- agent-browser-hub.secret.yaml
+- agent-core.secret.yaml
+- agent-hub.secret.yaml
+- agent-master-key.secret.yaml
+- agent-pairing.secret.yaml
+- agent-vault.secret.yaml
+- assistant-oidc.secret.yaml
+- db-core.secret.yaml
+- db-hub.secret.yaml
+- db-vault.secret.yaml
+- network.yaml
+- database.yaml
+- services.yaml
+- ingress.yaml
+images:
+- name: agent-core
+  newName: ghcr.io/tinyrack-net/agent-core
+  digest: sha256:f608661531805836113e20932b9f2784126d1034a5f5e7db2c47a7441ffe919e
+- name: agent-vault
+  newName: ghcr.io/tinyrack-net/agent-vault
+  digest: sha256:6c0d40c25175588a9499a71decc54d4a7f8e4cef3fa626677104efba26f5db43
+- name: agent-env-hub
+  newName: ghcr.io/tinyrack-net/agent-env-hub
+  digest: sha256:6ec49927e01ef12cf110ea03b1fddd241d16422d8576d3c6b32804587e06de9f
+- name: agent-sandbox
+  newName: ghcr.io/tinyrack-net/agent-sandbox
+  digest: sha256:3f25fc2203cb0684d285381467369ba3aabfbf1d9fc3a60378d507b10af1f224
+- name: agent-browser-hub
+  newName: ghcr.io/tinyrack-net/agent-browser-hub
+  digest: sha256:867a57e18efb8b3a751356f71ec4e557a834b60606f6d1c92f1052cab7b44545
+- name: agent-browser
+  newName: ghcr.io/tinyrack-net/agent-browser
+  digest: sha256:172a2d193bdba8056652275cbe153f56e5fb02f30b1fd54a3d3a20255590e448

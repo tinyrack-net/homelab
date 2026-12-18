@@ -6,6 +6,7 @@ resources:
   - issuary.database.user.secret.yaml
   - issuary.database.yaml
   - issuary.secrets.yaml
+  - issuary-assistant.secret.yaml
   - issuary.deployment.yaml
   - issuary.service.yaml
   - issuary.ingress-route.yaml

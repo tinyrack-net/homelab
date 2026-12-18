@@ -316,6 +316,17 @@ clients:
       - refresh_token
     scope: openid profile email offline_access
     skip_consent: true
+  - id: assistant
+    name: Assistant
+    client_id: assistant
+    client_secret: ${ISSUARY_ASSISTANT_CLIENT_SECRET}
+    redirect_uris: [https://assistant.winetree94.com/api/auth/oidc/callback]
+    response_types: [code]
+    grant_types: [authorization_code]
+    scope: openid profile email
+    skip_consent: true
+    access:
+      users: [d7b0968d-796f-480c-8cc2-d7577ee0e19e]
   # devenv console (https://devenv.intranet.winetree94.com). Confidential
   # client with PKCE; devenv creates its users on first login.
   - id: devenv

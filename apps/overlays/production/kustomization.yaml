@@ -29,4 +29,5 @@ resources:
   - email-mcp.yaml
   - forgejo.yaml
   - devenv.yaml
+  - assistant.yaml
   - prompter.yaml
