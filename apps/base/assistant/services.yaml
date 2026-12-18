@@ -341,8 +341,10 @@ spec:
           capabilities:
             drop:
             - ALL
+          # As in BrowserOS, allow Chromium's own namespace and seccomp sandbox.
+          # The stock chrome AppArmor profile grants unprivileged user namespaces.
           seccompProfile:
-            type: RuntimeDefault
+            type: Unconfined
           appArmorProfile:
             type: Localhost
             localhostProfile: chrome
