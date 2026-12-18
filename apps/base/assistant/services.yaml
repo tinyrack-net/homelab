@@ -328,6 +328,12 @@ spec:
       containers:
       - name: browser
         image: agent-browser:dev
+        # emptyDir outlives a container restart; discard the previous X lock and profile.
+        command: [sh, -ec]
+        args:
+        - |
+          rm -rf /tmp/.X99-lock /tmp/.X11-unix/X99 /tmp/profile
+          exec /usr/local/bin/start-browser
         securityContext:
           runAsNonRoot: true
           allowPrivilegeEscalation: false
