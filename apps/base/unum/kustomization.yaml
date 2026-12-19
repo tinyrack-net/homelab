@@ -24,6 +24,7 @@ resources:
 - unum-master-key.secret.yaml
 - unum-pairing.secret.yaml
 images:
-- name: agent-sandbox
-  newName: ghcr.io/tinyrack-net/agent-sandbox
-  digest: sha256:3f25fc2203cb0684d285381467369ba3aabfbf1d9fc3a60378d507b10af1f224
+- name: unum-sandbox
+  newName: ghcr.io/tinyrack-net/unum-sandbox
+  newTag: 0.1.0
+  digest: sha256:ef99f8ddbaf7c968b06fbabb3b5317d289083ff4c48af30b6965db16e6b28d67
