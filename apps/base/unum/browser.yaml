@@ -27,7 +27,7 @@ spec:
         - |
           rm -rf /tmp/.X99-lock /tmp/.X11-unix/X99 /tmp/profile
           exec /usr/local/bin/start-browser
-        image: ghcr.io/tinyrack-net/unum-browser:0.1.6@sha256:fb2b700b228b8f58bac26425006cbcde6fc53dccd1ddcc2804df2070fc247b69 # {"$imagepolicy": "flux-system:unum-browser"}
+        image: ghcr.io/tinyrack-net/unum-browser:0.1.7@sha256:11b2f2d583034660d9e8c5e20cf4ff6e3ff898c64305d484ab7e31ab244b9614 # {"$imagepolicy": "flux-system:unum-browser"}
         securityContext:
           runAsNonRoot: true
           allowPrivilegeEscalation: false
