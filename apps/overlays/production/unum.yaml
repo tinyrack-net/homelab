@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 30m0s
-  path: ./apps/base/assistant
+  path: ./apps/base/unum
   prune: true
   retryInterval: 2m0s
   sourceRef:

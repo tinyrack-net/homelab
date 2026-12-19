@@ -8,7 +8,12 @@ resources:
 - agent-master-key.secret.yaml
 - agent-pairing.secret.yaml
 - agent-vault.secret.yaml
-- assistant-oidc.secret.yaml
+- unum-oidc.secret.yaml
+- unum-database.yaml
+- unum-network.yaml
+- unum-db-core.secret.yaml
+- unum-db-hub.secret.yaml
+- unum-db-vault.secret.yaml
 - db-core.secret.yaml
 - db-hub.secret.yaml
 - db-vault.secret.yaml
