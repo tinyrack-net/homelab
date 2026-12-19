@@ -1,0 +1,104 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: core
+  namespace: assistant-system
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: core
+  template:
+    metadata:
+      labels:
+        app: core
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+      - name: core
+        image: ghcr.io/tinyrack-net/unum-server@sha256:7bfcf25efc6af9006ca09938528112b635e1b4c84e03e009f4c7a6d2008b2aa1
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        envFrom:
+        - secretRef:
+            name: unum-core
+        readinessProbe:
+          httpGet:
+            path: /api/status
+            port: 7000
+        env:
+        - name: BROWSER_CDP_URL
+          value: http://browser:9222
+        - name: HUB_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: unum-hub
+              key: HUB_DATABASE_URL
+        - name: HUB_INITIAL_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: unum-pairing
+              key: token
+        - name: VAULT_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: unum-vault
+              key: VAULT_DATABASE_URL
+        - name: VAULT_KEY_FILE
+          value: /run/keys/master.key
+        - name: CORE_FILES_S3_BUCKET
+          valueFrom:
+            secretKeyRef:
+              name: unum-core
+              key: CORE_FILES_S3_BUCKET
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: unum-core
+              key: DATABASE_URL
+        - name: CORE_AUTH_MODE
+          value: oidc
+        - name: CORE_PUBLIC_URL
+          value: https://assistant.winetree94.com
+        - name: CORE_OIDC_ISSUER
+          value: https://auth.winetree94.com
+        - name: CORE_OIDC_CLIENT_ID
+          value: assistant
+        - name: CORE_OIDC_DISPLAY_NAME
+          value: Issuary
+        - name: CORE_OIDC_ALLOWED_SUBJECT
+          value: d7b0968d-796f-480c-8cc2-d7577ee0e19e
+        - name: CORE_OIDC_CLIENT_SECRET_FILE
+          value: /run/oidc/client-secret
+        volumeMounts:
+        - name: key
+          mountPath: /run/keys
+          readOnly: true
+        - name: oidc
+          mountPath: /run/oidc
+          readOnly: true
+      volumes:
+      - name: key
+        secret:
+          secretName: unum-master-key
+      - name: oidc
+        secret:
+          secretName: assistant-oidc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: core
+  namespace: assistant-system
+spec:
+  selector:
+    app: core
+  ports:
+  - port: 7000

@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: browser
+  namespace: assistant-system
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: browser
+  template:
+    metadata:
+      labels:
+        app: browser
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        fsGroup: 1000
+      containers:
+      - name: browser
+        # emptyDir survives a container restart, including stale X locks.
+        command: [sh, -ec]
+        args:
+        - |
+          rm -rf /tmp/.X99-lock /tmp/.X11-unix/X99 /tmp/profile
+          exec /usr/local/bin/start-browser
+        image: ghcr.io/tinyrack-net/unum-browser@sha256:98717b7ce848769bab7634abd23213d1d4b35c25496d3b865ce98cf7f566f776
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+          appArmorProfile:
+            type: Localhost
+            localhostProfile: chrome
+        resources:
+          limits:
+            memory: 2Gi
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+        - name: home
+          mountPath: /home/browser
+        readinessProbe:
+          exec:
+            command:
+            - bash
+            - -ec
+            - 'exec 3<>/dev/tcp/127.0.0.1/9222
+
+              printf ''GET /json/version HTTP/1.1\r\nHost: localhost\r\n\r\n'' >&3
+
+              grep -qm1 webSocketDebuggerUrl <&3
+
+              '
+          timeoutSeconds: 2
+          periodSeconds: 5
+        livenessProbe:
+          tcpSocket:
+            port: 9222
+          initialDelaySeconds: 10
+      volumes:
+      - name: tmp
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Gi
+      - name: home
+        emptyDir:
+          medium: Memory
+          sizeLimit: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: browser
+  namespace: assistant-system
+spec:
+  selector:
+    app: browser
+  ports:
+  - port: 9222
