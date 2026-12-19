@@ -35,8 +35,10 @@ spec:
           capabilities:
             drop:
             - ALL
+          # K3s RuntimeDefault blocks Chromium user namespaces. Keep the existing
+          # homelab chrome AppArmor profile and Chromium's own process sandbox.
           seccompProfile:
-            type: RuntimeDefault
+            type: Unconfined
           appArmorProfile:
             type: Localhost
             localhostProfile: chrome
