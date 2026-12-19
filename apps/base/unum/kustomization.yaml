@@ -23,8 +23,3 @@ resources:
 - unum-vault.secret.yaml
 - unum-master-key.secret.yaml
 - unum-pairing.secret.yaml
-images:
-- name: unum-sandbox
-  newName: ghcr.io/tinyrack-net/unum-sandbox
-  newTag: 0.1.0
-  digest: sha256:ef99f8ddbaf7c968b06fbabb3b5317d289083ff4c48af30b6965db16e6b28d67
