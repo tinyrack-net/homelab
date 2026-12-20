@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
       - name: core
-        image: ghcr.io/tinyrack-net/unum-server:0.1.8@sha256:608765c493a4b51a62a9d0361b8d235c1547eb09a05de98ae4b38694f0cf75aa # {"$imagepolicy": "flux-system:unum-server"}
+        image: ghcr.io/tinyrack-net/unum-server:0.1.9@sha256:4261e7040294b30bb6ec23522cff523b9679eb6b7fa04f7021e2099cf8fe1279 # {"$imagepolicy": "flux-system:unum-server"}
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
