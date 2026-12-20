@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
       - name: sandbox
-        image: ghcr.io/tinyrack-net/unum-sandbox:0.1.9@sha256:527653f51bd3f5fc2a1f21c1495b0bbd90ea3d107be719ab4c9d7ef74ebb0bc8 # {"$imagepolicy": "flux-system:unum-sandbox"}
+        image: ghcr.io/tinyrack-net/unum-sandbox:0.1.10@sha256:7ef5aeda80853d6913fc652fb4bf3009351727fc6a3dba30ad9b6a30c432601b # {"$imagepolicy": "flux-system:unum-sandbox"}
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: false
