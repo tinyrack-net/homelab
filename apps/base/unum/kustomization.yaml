@@ -16,7 +16,6 @@ resources:
 - ingress.yaml
 - core.yaml
 - browser.yaml
-- sandbox.yaml
 - agent-pairing.secret.yaml
 - unum-core.secret.yaml
 - unum-hub.secret.yaml

@@ -102,7 +102,6 @@
         'ghcr.io/tinyrack-net/issuary',
         'ghcr.io/tinyrack-net/unum-server',
         'ghcr.io/tinyrack-net/unum-browser',
-        'ghcr.io/tinyrack-net/unum-sandbox',
       ],
       enabled: false,
     },

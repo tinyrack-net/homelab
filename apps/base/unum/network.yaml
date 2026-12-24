@@ -17,14 +17,6 @@ spec:
     - ports:
       - port: '7000'
         protocol: TCP
-  - fromEndpoints:
-    - matchLabels:
-        k8s:io.kubernetes.pod.namespace: assistant-system
-        app: sandbox
-    toPorts:
-    - ports:
-      - port: '7000'
-        protocol: TCP
   egress:
   - toEndpoints:
     - matchLabels:
@@ -77,26 +69,6 @@ spec:
     toPorts:
     - ports:
       - port: '9222'
-        protocol: TCP
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: assistant-sandbox
-  namespace: assistant-system
-spec:
-  endpointSelector:
-    matchLabels:
-      k8s:io.kubernetes.pod.namespace: assistant-system
-      app: sandbox
-  egress:
-  - toEndpoints:
-    - matchLabels:
-        k8s:io.kubernetes.pod.namespace: assistant-system
-        app: core
-    toPorts:
-    - ports:
-      - port: '7000'
         protocol: TCP
 ---
 apiVersion: cilium.io/v2
