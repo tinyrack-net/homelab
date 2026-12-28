@@ -5,6 +5,8 @@ metadata:
   namespace: karakeep-system
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: meilisearch
@@ -13,6 +15,54 @@ spec:
       labels:
         app: meilisearch
     spec:
+      initContainers:
+        - name: verify-copy
+          image: python:3.15-alpine@sha256:f45f653bdb4fe612ace86462b88f185fbcd54d2a000bff80be87fc09e1605732
+          command: ["python", "-I", "-B", "-c"]
+          args:
+            - |
+              import os,stat,hashlib,shutil,sys
+              from pathlib import Path
+              sys.excepthook=lambda typ,exc,tb: print('transfer failed',typ.__name__,getattr(exc,'errno',None),flush=True)
+              a,b=Path('/source'),Path('/target')
+              assert a.is_mount() and b.is_mount() and a.stat().st_dev!=b.stat().st_dev and os.statvfs(a).f_flag & os.ST_RDONLY
+              assert not (set(os.listdir(b))-{'lost+found'})
+              links={};count=0
+              def digest(p):
+               with p.open('rb') as f:return hashlib.file_digest(f,'sha256').digest()
+              def move(s,d):
+               global count
+               t=s.lstat();m=t.st_mode
+               if stat.S_ISDIR(m):
+                if d!=b:d.mkdir(mode=0o700)
+                for name in os.listdir(s):
+                 if s==a and name=='lost+found':continue
+                 move(s/name,d/name)
+               elif stat.S_ISLNK(m):os.symlink(os.readlink(s),d)
+               elif stat.S_ISREG(m):
+                if t.st_ino in links:os.link(links[t.st_ino],d)
+                else:
+                 with s.open('rb') as src,d.open('xb') as dst:
+                  while data:=src.read(1024**2):
+                   if data.count(0)==len(data):dst.seek(len(data),1)
+                   else:dst.write(data)
+                  dst.truncate(t.st_size);dst.flush();os.fsync(dst.fileno())
+                 if t.st_nlink>1:links[t.st_ino]=d
+                assert digest(s)==digest(d);count+=1
+               else:raise ValueError()
+               os.chown(d,t.st_uid,t.st_gid,follow_symlinks=False);shutil.copystat(s,d,follow_symlinks=False)
+               z=d.lstat();assert (z.st_mode,z.st_uid,z.st_gid)==(m,t.st_uid,t.st_gid)
+               for k in os.listxattr(s,follow_symlinks=False):assert os.getxattr(s,k,follow_symlinks=False)==os.getxattr(d,k,follow_symlinks=False)
+              move(a,b);os.sync();print('verified files',count)
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: "1", memory: 384Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - {name: legacy-source, mountPath: /source, readOnly: true}
+            - {name: meilisearch, mountPath: /target}
       containers:
         - env:
             - name: MEILI_NO_ANALYTICS
@@ -32,6 +82,8 @@ spec:
             - mountPath: /meili_data
               name: meilisearch
       volumes:
+        - name: legacy-source
+          persistentVolumeClaim: {claimName: meilisearch-storage, readOnly: true}
         - name: meilisearch
           persistentVolumeClaim:
-            claimName: meilisearch-storage
+            claimName: meilisearch-storage-v2
