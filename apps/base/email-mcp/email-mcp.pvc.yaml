@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: email-mcp-data
+  name: email-mcp-data-v2
   namespace: email-mcp-system
   annotations:
     kustomize.toolkit.fluxcd.io/prune: disabled
@@ -11,5 +11,5 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 5Gi
+      storage: 2Gi
   storageClassName: longhorn-strict-local

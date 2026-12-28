@@ -4,7 +4,6 @@ resources:
   - email-mcp.namespace.yaml
   - email-mcp.secret.yaml
   - email-mcp.pvc.yaml
-  - email-mcp.v2.pvc.yaml
   - email-mcp.deployment.yaml
   - email-mcp.service.yaml
   - email-mcp.cilium-network-policy.yaml

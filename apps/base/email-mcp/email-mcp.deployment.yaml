@@ -7,7 +7,7 @@ metadata:
   name: email-mcp
   namespace: email-mcp-system
 spec:
-  replicas: 0
+  replicas: 1
   strategy:
     type: Recreate
   selector:
@@ -103,6 +103,6 @@ spec:
             name: email-mcp-config
         - name: data
           persistentVolumeClaim:
-            claimName: email-mcp-data
+            claimName: email-mcp-data-v2
         - name: tmp
           emptyDir: {}
