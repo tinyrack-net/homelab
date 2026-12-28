@@ -4,7 +4,7 @@ metadata:
   name: home-assistant
   namespace: home-assistant-system
 spec:
-  replicas: 0
+  replicas: 1
   revisionHistoryLimit: 2
   strategy:
     type: Recreate
@@ -64,4 +64,4 @@ spec:
       volumes:
         - name: config
           persistentVolumeClaim:
-            claimName: home-assistant-data
+            claimName: home-assistant-data-v2

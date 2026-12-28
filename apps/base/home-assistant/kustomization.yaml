@@ -3,7 +3,6 @@ kind: Kustomization
 resources:
   - home-assistant.namespace.yaml
   - home-assistant.storage.pvc.yaml
-  - home-assistant.storage.v2.pvc.yaml
   - home-assistant.network-attachment.yaml
   - mosquitto-auth.secret.yaml
   - mosquitto.storage.pvc.yaml
