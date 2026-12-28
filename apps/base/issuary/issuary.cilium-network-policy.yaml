@@ -38,9 +38,6 @@ specs:
   - toEndpoints:
     - matchLabels:
         k8s:io.kubernetes.pod.namespace: issuary-system
-        cnpg.io/cluster: issuary-database-cluster
-    - matchLabels:
-        k8s:io.kubernetes.pod.namespace: issuary-system
         cnpg.io/cluster: issuary-db5
     toPorts:
     - ports:

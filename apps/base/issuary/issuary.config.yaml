@@ -9,7 +9,7 @@ logging:
 
 database:
   type: postgres
-  host: issuary-database-cluster-rw.issuary-system.svc.cluster.local
+  host: issuary-db5-rw.issuary-system.svc.cluster.local
   port: 5432
   user: ${ISSUARY_DATABASE_USER}
   password: ${ISSUARY_DATABASE_PASSWORD}
