@@ -301,7 +301,6 @@ defaultDatasources:
               - name: Error rate
                 query: 'sum(rate(traces_span_metrics_calls_total{$$__tags,status_code="STATUS_CODE_ERROR"}[5m]))'
 grafana:
-  replicas: 0
   enabled: true
   vmScrape:
     enabled: false
@@ -371,7 +370,7 @@ grafana:
       reporting_enabled: false
     database:
       type: postgres
-      host: grafana-database-cluster-rw.monitoring-system.svc.cluster.local:5432
+      host: grafana-db5-rw.monitoring-system.svc.cluster.local:5432
       name: grafana
       ssl_mode: disable
     server:
