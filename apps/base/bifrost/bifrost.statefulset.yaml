@@ -5,7 +5,7 @@ metadata:
   namespace: bifrost-system
 spec:
   serviceName: bifrost-service
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: bifrost
@@ -177,7 +177,7 @@ spec:
             name: bifrost-config
         - name: data
           persistentVolumeClaim:
-            claimName: bifrost-data
+            claimName: bifrost-data-v2
         - name: tools
           emptyDir: {}
         - name: mcp-dbhub

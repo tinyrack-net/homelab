@@ -8,7 +8,6 @@ resources:
   - bifrost.database.superuser.secret.yaml
   - bifrost.database.yaml
   - bifrost.pvc.yaml
-  - bifrost.v2.pvc.yaml
   - bifrost.configmap.yaml
   - bifrost.statefulset.yaml
   - bifrost.service.yaml

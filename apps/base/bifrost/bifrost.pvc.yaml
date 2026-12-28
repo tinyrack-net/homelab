@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: bifrost-data
+  name: bifrost-data-v2
   namespace: bifrost-system
   annotations:
     kustomize.toolkit.fluxcd.io/prune: disabled
@@ -10,5 +10,5 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 10Gi
+      storage: 5Gi
   storageClassName: longhorn-strict-local
