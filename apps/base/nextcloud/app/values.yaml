@@ -2,7 +2,7 @@
 # Files live in VersityGW S3 (primary object storage); the PVC keeps app code,
 # config.php, instanceid, apps and themes only.
 
-replicaCount: 0
+replicaCount: 1
 
 # Pin the image by digest. Docker Official Images rebuild the same tag when
 # the PHP base image gets security fixes, and with IfNotPresent a bare tag never
@@ -49,6 +49,10 @@ nextcloud:
   # and speaks plain HTTP to the pod, so the proxy ranges must be trusted and
   # the public URL pinned.
   configs:
+    # Override the persisted config.php host for both web and cron pods.
+    zz-dbhost.config.php: |-
+      <?php
+      $CONFIG = ['dbhost' => 'nextcloud-db10-rw.nextcloud-system.svc'];
     # auth.winetree94.com (Issuary) resolves to the internal Traefik LB from
     # inside the cluster, so the OIDC discovery and token calls target a private
     # address. Nextcloud's HTTP client refuses private targets unless this is
@@ -178,7 +182,7 @@ internalDatabase:
 externalDatabase:
   enabled: true
   type: postgresql
-  host: nextcloud-database-cluster-rw.nextcloud-system.svc
+  host: nextcloud-db10-rw.nextcloud-system.svc
   database: nextcloud
   user: nextcloud
   existingSecret:
@@ -205,7 +209,7 @@ externalRedis:
 
 # Background jobs as a dedicated CronJob rather than an in-pod crond sidecar.
 cronjob:
-  enabled: false
+  enabled: true
   type: cronjob
   cronjob:
     # The CronJob shares the app PVC, but the chart leaves the pod running as
