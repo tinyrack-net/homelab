@@ -18,6 +18,19 @@ spec:
       labels:
         app.kubernetes.io/name: mathesar
     spec:
+      initContainers:
+        - name: verify-empty-legacy-media
+          image: docker.io/mathesar/mathesar:0.12.0@sha256:091757cb01fec9718d627aa672fdd565d76a2da6b53cdab6264e9fbc031472a4
+          command: ["python", "-c"]
+          args:
+            - |
+              import os, sys
+              if not os.path.ismount('/legacy') or set(os.listdir('/legacy')) - {'lost+found'}:
+                  sys.exit('Legacy volume not mounted or not empty; stop cutover')
+          volumeMounts:
+            - name: legacy-media
+              mountPath: /legacy
+              readOnly: true
       containers:
         - name: mathesar
           image: docker.io/mathesar/mathesar:0.12.0@sha256:091757cb01fec9718d627aa672fdd565d76a2da6b53cdab6264e9fbc031472a4
@@ -64,6 +77,10 @@ spec:
             - name: media
               mountPath: /code/.media
       volumes:
-        - name: media
+        - name: legacy-media
           persistentVolumeClaim:
             claimName: mathesar-media
+            readOnly: true
+        - name: media
+          persistentVolumeClaim:
+            claimName: mathesar-media-v2
