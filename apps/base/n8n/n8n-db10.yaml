@@ -71,7 +71,7 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
 metadata:
-  name: n8n-backup
+  name: n8n-db10-backup
   namespace: n8n-system
 spec:
   schedule: "0 0 12 * * *"  # daily 21:00 KST, before borgmatic (WAL keeps PITR)
