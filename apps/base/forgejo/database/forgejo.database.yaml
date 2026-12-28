@@ -1,12 +1,12 @@
 apiVersion: barmancloud.cnpg.io/v1
 kind: ObjectStore
 metadata:
-  name: forgejo-database-backup-store
+  name: forgejo-db5-store
   namespace: forgejo-system
 spec:
   retentionPolicy: 30d
   configuration:
-    destinationPath: s3://tinyrack-homelab/apps/forgejo/database-18
+    destinationPath: s3://tinyrack-homelab/apps/forgejo/database-18-db5
     endpointURL: https://storage.intranet.winetree94.com
     s3Credentials:
       region:
@@ -27,7 +27,7 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: forgejo-database-cluster
+  name: forgejo-db5
   namespace: forgejo-system
   annotations:
     cnpg.io/skipEmptyWalArchiveCheck: "enabled"
@@ -45,15 +45,15 @@ spec:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
       parameters:
-        barmanObjectName: forgejo-database-backup-store
-        serverName: forgejo-database-cluster
+        barmanObjectName: forgejo-db5-store
+        serverName: forgejo-db5
   storage:
     pvcTemplate:
       accessModes:
         - ReadWriteOnce
       resources:
         requests:
-          storage: 10Gi
+          storage: 5Gi
       storageClassName: longhorn-strict-local
       volumeMode: Filesystem
   externalClusters:
@@ -61,13 +61,13 @@ spec:
       plugin:
         name: barman-cloud.cloudnative-pg.io
         parameters:
-          barmanObjectName: forgejo-database-backup-store
-          serverName: forgejo-database-cluster
+          barmanObjectName: forgejo-db5-store
+          serverName: forgejo-db5
   bootstrap:
     # Recreate the cluster from the Barman S3 base backup on a full rebuild.
     # The `forgejo` database (UTF8, C collation) and its owner are restored
     # with the backup. Keep `secret`: without it CNPG generates a new
-    # forgejo-database-cluster-app secret and resets the owner password,
+    # forgejo-db5-app secret and resets the owner password,
     # which locks Forgejo out of the database.
     recovery:
       source: forgejo-database-recovery-source
@@ -79,14 +79,13 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
 metadata:
-  name: forgejo-backup
+  name: forgejo-db5-backup
   namespace: forgejo-system
 spec:
-  suspend: true
   schedule: "0 0 12 * * *"  # daily 21:00 KST, before borgmatic (WAL keeps PITR)
   backupOwnerReference: self
   method: plugin
   pluginConfiguration:
     name: barman-cloud.cloudnative-pg.io
   cluster:
-    name: forgejo-database-cluster
+    name: forgejo-db5

@@ -5,4 +5,3 @@ resources:
   - forgejo.database-user.secret.yaml
   - forgejo.database.yaml
   - forgejo.database.cilium-network-policy.yaml
-  - forgejo-db5.yaml
