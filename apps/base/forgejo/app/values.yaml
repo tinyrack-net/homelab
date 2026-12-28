@@ -53,7 +53,7 @@ persistence:
   enabled: true
   create: false
   mount: true
-  claimName: forgejo-data
+  claimName: forgejo-data-v2
 
 test:
   enabled: false
