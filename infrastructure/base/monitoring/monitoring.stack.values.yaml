@@ -201,6 +201,7 @@ vlsingle:
 vtsingle:
   enabled: true
   spec:
+    replicaCount: 0
     disableSelfServiceScrape: true
     retentionPeriod: 7d
     resources:
