@@ -65,10 +65,11 @@ metadata:
   name: guacamole-backup
   namespace: guacamole-system
 spec:
+  suspend: true
   schedule: "0 0 12 * * *"  # daily 21:00 KST, before borgmatic (WAL keeps PITR)
   backupOwnerReference: self
   method: plugin
   pluginConfiguration:
     name: barman-cloud.cloudnative-pg.io
   cluster:
-    name: guacamole-db5
+    name: guacamole-database-cluster
