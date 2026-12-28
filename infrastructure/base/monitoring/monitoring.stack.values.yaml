@@ -184,7 +184,6 @@ vmsingle:
 vlsingle:
   enabled: true
   spec:
-    replicaCount: 0
     disableSelfServiceScrape: true
     retentionPeriod: 7d
     resources:
@@ -194,13 +193,11 @@ vlsingle:
       limits:
         cpu: "1"
         memory: 1Gi
-    storage:
-      storageClassName: longhorn-strict-local
-      accessModes:
-        - ReadWriteOnce
-      resources:
-        requests:
-          storage: 40Gi
+    storage: null
+    volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: vlsingle-monitoring-victoria-metrics-k8s-stack-v2
 vtsingle:
   enabled: true
   spec:
