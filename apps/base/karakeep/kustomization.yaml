@@ -5,7 +5,6 @@ resources:
   - karakeep.secrets.yaml
   - karakeep.data-storage.pvc.yaml
   - karakeep.meilisearch.pvc.yaml
-  - karakeep.meilisearch.v2.pvc.yaml
   - karakeep.meilisearch.deployment.yaml
   - karakeep.meilisearch.service.yaml
   - karakeep.chrome.deployment.yaml

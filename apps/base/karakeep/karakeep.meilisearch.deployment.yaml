@@ -4,7 +4,7 @@ metadata:
   name: karakeep-meilisearch
   namespace: karakeep-system
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: meilisearch
@@ -34,4 +34,4 @@ spec:
       volumes:
         - name: meilisearch
           persistentVolumeClaim:
-            claimName: meilisearch-storage
+            claimName: meilisearch-storage-v2
