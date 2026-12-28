@@ -1,12 +1,12 @@
 apiVersion: barmancloud.cnpg.io/v1
 kind: ObjectStore
 metadata:
-  name: nextcloud-database-backup-store
+  name: nextcloud-db10-store
   namespace: nextcloud-system
 spec:
   retentionPolicy: 30d
   configuration:
-    destinationPath: s3://tinyrack-homelab/apps/nextcloud/database-18
+    destinationPath: s3://tinyrack-homelab/apps/nextcloud/database-18-db10
     endpointURL: https://storage.intranet.winetree94.com
     s3Credentials:
       region:
@@ -27,7 +27,7 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: nextcloud-database-cluster
+  name: nextcloud-db10
   namespace: nextcloud-system
   annotations:
     cnpg.io/skipEmptyWalArchiveCheck: "enabled"
@@ -45,18 +45,27 @@ spec:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
       parameters:
-        barmanObjectName: nextcloud-database-backup-store
+        barmanObjectName: nextcloud-db10-store
+        serverName: nextcloud-db10
   storage:
     pvcTemplate:
       accessModes:
         - ReadWriteOnce
       resources:
         requests:
-          storage: 32Gi
+          storage: 10Gi
       storageClassName: longhorn-strict-local
       volumeMode: Filesystem
+  externalClusters:
+    - name: nextcloud-recovery
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: nextcloud-db10-store
+          serverName: nextcloud-db10
   bootstrap:
-    initdb:
+    recovery:
+      source: nextcloud-recovery
       database: nextcloud
       owner: nextcloud
       secret:
@@ -65,14 +74,13 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
 metadata:
-  name: nextcloud-database-backup
+  name: nextcloud-db10-backup
   namespace: nextcloud-system
 spec:
-  suspend: true
   schedule: "0 0 12 * * *"  # daily 21:00 KST, before borgmatic (WAL keeps PITR)
   backupOwnerReference: self
   method: plugin
   pluginConfiguration:
     name: barman-cloud.cloudnative-pg.io
   cluster:
-    name: nextcloud-database-cluster
+    name: nextcloud-db10

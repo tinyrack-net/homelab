@@ -65,9 +65,6 @@ spec:
         # Barman WAL/backup archiving from the CloudNativePG instance.
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: nextcloud-system
-            cnpg.io/cluster: nextcloud-database-cluster
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: nextcloud-system
             cnpg.io/cluster: nextcloud-db10
       toPorts:
         - ports:
