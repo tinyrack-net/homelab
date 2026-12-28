@@ -5,6 +5,7 @@ resources:
   - issuary.database.superuser.secret.yaml
   - issuary.database.user.secret.yaml
   - issuary.database.yaml
+  - issuary-db5.yaml
   - issuary.secrets.yaml
   - issuary-assistant.secret.yaml
   - issuary.deployment.yaml

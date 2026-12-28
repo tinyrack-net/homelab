@@ -14,31 +14,29 @@ spec:
       io.cilium.k8s.namespace.labels.networking.tinyrack.net/isolation: enabled
       app.kubernetes.io/name: traefik
   ingress:
-    - fromEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: guacamole-system
-            app: guacamole
-        # Nextcloud resolves auth.winetree94.com to the internal
-        # traefik-external LoadBalancer when running OIDC discovery/token calls.
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: nextcloud-system
-            app.kubernetes.io/name: nextcloud
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: devenv-system
-            app.kubernetes.io/name: devenv
-      toPorts:
-        - ports:
-            - port: "8443"
-              protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: guacamole-system
+        app: guacamole
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: nextcloud-system
+        app.kubernetes.io/name: nextcloud
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: devenv-system
+        app.kubernetes.io/name: devenv
+    toPorts:
+    - ports:
+      - port: '8443'
+        protocol: TCP
   egress:
-    - toServices:
-        - k8sService:
-            namespace: issuary-system
-            serviceName: issuary-service
-      toPorts:
-        - ports:
-            - port: "8080"
-              protocol: TCP
+  - toServices:
+    - k8sService:
+        namespace: issuary-system
+        serviceName: issuary-service
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -56,11 +54,14 @@ spec:
       io.cilium.k8s.namespace.labels.networking.tinyrack.net/isolation: enabled
       app.kubernetes.io/name: traefik
   ingress:
-    - fromEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: issuary-system
-            cnpg.io/cluster: issuary-database-cluster
-      toPorts:
-        - ports:
-            - port: "8443"
-              protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: issuary-system
+        cnpg.io/cluster: issuary-database-cluster
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: issuary-system
+        cnpg.io/cluster: issuary-db5
+    toPorts:
+    - ports:
+      - port: '8443'
+        protocol: TCP
