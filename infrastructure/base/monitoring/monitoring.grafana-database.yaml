@@ -59,6 +59,7 @@ metadata:
   name: grafana-backup
   namespace: monitoring-system
 spec:
+  suspend: true
   schedule: "0 0 12 * * *"  # daily 21:00 KST, before borgmatic (WAL keeps PITR)
   immediate: true
   backupOwnerReference: self

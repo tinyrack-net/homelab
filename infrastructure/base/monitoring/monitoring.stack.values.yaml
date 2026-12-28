@@ -301,6 +301,7 @@ defaultDatasources:
               - name: Error rate
                 query: 'sum(rate(traces_span_metrics_calls_total{$$__tags,status_code="STATUS_CODE_ERROR"}[5m]))'
 grafana:
+  replicas: 0
   enabled: true
   vmScrape:
     enabled: false
