@@ -1,6 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+  - forgejo.media-v2.pvc.yaml
   - forgejo.admin.secret.yaml
   - forgejo.oauth.secret.yaml
   - forgejo.env.secret.yaml
