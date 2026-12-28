@@ -111,7 +111,7 @@ extraEnvVars:
         name: openwebui-database-user-secret
         key: password
   - name: DATABASE_URL
-    value: "postgres://$(DATABASE_USER):$(DATABASE_PASSWORD)@openwebui-database-cluster-rw.openwebui-system.svc.cluster.local:5432/openwebui?sslmode=disable"
+    value: "postgres://$(DATABASE_USER):$(DATABASE_PASSWORD)@openwebui-db5b-rw.openwebui-system.svc.cluster.local:5432/openwebui?sslmode=disable"
   # Redis
   # OIDC
   - name: OPENID_REDIRECT_URI

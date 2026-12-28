@@ -28,6 +28,8 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: openwebui-db5b
+  annotations:
+    cnpg.io/skipEmptyWalArchiveCheck: "enabled"
   namespace: openwebui-system
 spec:
   instances: 1
@@ -52,8 +54,8 @@ spec:
     plugin:
       name: barman-cloud.cloudnative-pg.io
       parameters:
-        barmanObjectName: openwebui-database-backup-store
-        serverName: openwebui-database-cluster
+        barmanObjectName: openwebui-db5b-store
+        serverName: openwebui-db5b-pg18
   enableSuperuserAccess: true
   superuserSecret:
     name: openwebui-database-superuser-secret
