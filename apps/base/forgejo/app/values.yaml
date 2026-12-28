@@ -191,7 +191,7 @@ gitea:
 
     database:
       DB_TYPE: postgres
-      HOST: forgejo-database-cluster-rw.forgejo-system.svc.cluster.local:5432
+      HOST: forgejo-db5-rw.forgejo-system.svc.cluster.local:5432
       NAME: forgejo
       USER: forgejo
       SSL_MODE: disable
