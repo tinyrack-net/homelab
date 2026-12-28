@@ -43,6 +43,9 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: n8n-system
             cnpg.io/cluster: n8n-database-cluster
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: n8n-system
+            cnpg.io/cluster: n8n-db10
       toPorts:
         - ports:
             - port: "8443"
