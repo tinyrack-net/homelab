@@ -4,6 +4,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: email-mcp-data
   namespace: email-mcp-system
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   accessModes:
     - ReadWriteOnce
