@@ -4,7 +4,7 @@ metadata:
   name: karakeep-web
   namespace: karakeep-system
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: karakeep-web
@@ -40,4 +40,4 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: karakeep-data-storage
+            claimName: karakeep-data-storage-v2

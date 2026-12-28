@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: karakeep-data-storage
+  name: karakeep-data-storage-v2
   namespace: karakeep-system
   annotations:
     kustomize.toolkit.fluxcd.io/prune: disabled
@@ -13,7 +13,6 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 30Gi
+      storage: 10Gi
   storageClassName: longhorn
   volumeMode: Filesystem
-  volumeName: karakeep-data-storage
