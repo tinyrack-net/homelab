@@ -66,6 +66,9 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: nextcloud-system
             cnpg.io/cluster: nextcloud-database-cluster
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: nextcloud-system
+            cnpg.io/cluster: nextcloud-db10
       toPorts:
         - ports:
             - port: "8443"
