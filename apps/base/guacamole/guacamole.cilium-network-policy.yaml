@@ -126,6 +126,15 @@ specs:
         k8s:io.kubernetes.pod.namespace: guacamole-system
         cnpg.io/cluster: guacamole-database-cluster
     ingress:
+      # PostgreSQL streaming replication and replica initialization within this cluster only.
+      - fromEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: guacamole-system
+              cnpg.io/cluster: guacamole-database-cluster
+        toPorts:
+          - ports:
+              - port: "5432"
+                protocol: TCP
       - fromEndpoints:
           - matchLabels:
               k8s:io.kubernetes.pod.namespace: guacamole-system
@@ -144,6 +153,15 @@ specs:
               - port: "9187"
                 protocol: TCP
     egress:
+      # PostgreSQL streaming replication and replica initialization within this cluster only.
+      - toEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: guacamole-system
+              cnpg.io/cluster: guacamole-database-cluster
+        toPorts:
+          - ports:
+              - port: "5432"
+                protocol: TCP
       - toEndpoints:
           - matchLabels:
               k8s:io.kubernetes.pod.namespace: kube-system
