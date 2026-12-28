@@ -4,7 +4,7 @@ metadata:
   name: n8n
   namespace: n8n-system
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: n8n
@@ -114,4 +114,4 @@ spec:
       volumes:
         - name: n8n-storage
           persistentVolumeClaim:
-            claimName: n8n-storage
+            claimName: n8n-storage-v2
