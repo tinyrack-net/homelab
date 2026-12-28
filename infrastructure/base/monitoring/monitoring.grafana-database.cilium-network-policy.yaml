@@ -30,6 +30,35 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
+  name: platform-monitoring-grafana-db5
+  namespace: monitoring-system
+spec:
+  endpointSelector:
+    matchLabels:
+      cnpg.io/cluster: grafana-db5
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: cnpg-system
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
+            - port: "9187"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: traefik-system
+            app.kubernetes.io/name: traefik
+      toPorts:
+        - ports:
+            - port: "8443"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
   name: route-grafana-database-backup
   namespace: traefik-system
   labels:
@@ -47,6 +76,9 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: monitoring-system
             cnpg.io/cluster: grafana-database-cluster
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring-system
+            cnpg.io/cluster: grafana-db5
       toPorts:
         - ports:
             - port: "8443"

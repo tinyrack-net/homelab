@@ -17,6 +17,7 @@ resources:
   - monitoring.grafana.secret.yaml
   - monitoring.grafana-env.secret.yaml
   - monitoring.grafana-database.yaml
+  - grafana-db5.yaml
   - monitoring.grafana-database-user.secret.yaml
   - monitoring.telemetry.secret.yaml
   - monitoring.issuary.secret.yaml
