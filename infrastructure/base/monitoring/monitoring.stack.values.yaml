@@ -201,7 +201,6 @@ vlsingle:
 vtsingle:
   enabled: true
   spec:
-    replicaCount: 0
     disableSelfServiceScrape: true
     retentionPeriod: 7d
     resources:
@@ -211,13 +210,11 @@ vtsingle:
       limits:
         cpu: 500m
         memory: 512Mi
-    storage:
-      storageClassName: longhorn-strict-local
-      accessModes:
-        - ReadWriteOnce
-      resources:
-        requests:
-          storage: 10Gi
+    storage: null
+    volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: vtsingle-monitoring-victoria-metrics-k8s-stack-v2
 defaultDashboards:
   enabled: true
   dashboards:
