@@ -34,7 +34,7 @@ spec:
               psql --host="$POSTGRES_HOST" --username="$POSTGRES_USER" --dbname="$POSTGRES_DB" --file=/schema/001-create-schema.sql
           env:
             - name: POSTGRES_HOST
-              value: guacamole-database-cluster-rw.guacamole-system.svc.cluster.local
+              value: guacamole-db5-rw.guacamole-system.svc.cluster.local
             - name: POSTGRES_DB
               value: guacamole_db
             - name: POSTGRES_USER

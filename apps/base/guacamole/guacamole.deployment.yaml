@@ -4,7 +4,7 @@ metadata:
   name: guacamole
   namespace: guacamole-system
 spec:
-  replicas: 0
+  replicas: 1
   revisionHistoryLimit: 2
   strategy:
     type: Recreate
@@ -34,7 +34,7 @@ spec:
             - name: POSTGRESQL_ENABLED
               value: "true"
             - name: POSTGRESQL_HOSTNAME
-              value: guacamole-database-cluster-rw.guacamole-system.svc.cluster.local
+              value: guacamole-db5-rw.guacamole-system.svc.cluster.local
             - name: POSTGRESQL_PORT
               value: "5432"
             - name: POSTGRESQL_DATABASE
