@@ -3,6 +3,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: bifrost-data
   namespace: bifrost-system
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   accessModes:
     - ReadWriteOnce
