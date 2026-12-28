@@ -5,3 +5,4 @@ resources:
   - nextcloud.database-user.secret.yaml
   - nextcloud.database.yaml
   - nextcloud.database.cilium-network-policy.yaml
+  - nextcloud-db10.yaml
