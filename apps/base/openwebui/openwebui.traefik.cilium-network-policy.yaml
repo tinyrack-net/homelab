@@ -54,7 +54,7 @@ spec:
           matchExpressions:
             - key: cnpg.io/cluster
               operator: In
-              values: [openwebui-database-cluster, openwebui-db5, openwebui-db5b]
+              values: [openwebui-db5, openwebui-db5b]
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: openwebui-system
             app.kubernetes.io/component: open-webui
