@@ -55,6 +55,9 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: forgejo-system
             cnpg.io/cluster: forgejo-database-cluster
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: forgejo-system
+            cnpg.io/cluster: forgejo-db5
       toPorts:
         - ports:
             - port: "8443"
