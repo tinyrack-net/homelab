@@ -28,7 +28,7 @@ specs:
   - toEndpoints:
     - matchLabels:
         k8s:io.kubernetes.pod.namespace: bifrost-system
-        cnpg.io/cluster: bifrost-database-cluster
+        cnpg.io/cluster: bifrost-db20
     toPorts:
     - ports:
       - port: '5432'
