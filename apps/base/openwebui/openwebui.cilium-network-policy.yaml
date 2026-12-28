@@ -30,7 +30,10 @@ specs:
       - toEndpoints:
           - matchLabels:
               k8s:io.kubernetes.pod.namespace: openwebui-system
-              cnpg.io/cluster: openwebui-database-cluster
+            matchExpressions:
+              - key: cnpg.io/cluster
+                operator: In
+                values: [openwebui-database-cluster, openwebui-db5]
         toPorts:
           - ports:
               - port: "5432"
@@ -113,7 +116,10 @@ specs:
       matchLabels:
         io.cilium.k8s.namespace.labels.networking.tinyrack.net/isolation: enabled
         k8s:io.kubernetes.pod.namespace: openwebui-system
-        cnpg.io/cluster: openwebui-database-cluster
+      matchExpressions:
+        - key: cnpg.io/cluster
+          operator: In
+          values: [openwebui-database-cluster, openwebui-db5]
     ingress:
       - fromEndpoints:
           - matchLabels:
@@ -135,7 +141,10 @@ specs:
       - fromEndpoints:
           - matchLabels:
               k8s:io.kubernetes.pod.namespace: openwebui-system
-              cnpg.io/cluster: openwebui-database-cluster
+            matchExpressions:
+              - key: cnpg.io/cluster
+                operator: In
+                values: [openwebui-database-cluster, openwebui-db5]
         toPorts:
           - ports:
               - port: "5432"
@@ -146,7 +155,10 @@ specs:
       - toEndpoints:
           - matchLabels:
               k8s:io.kubernetes.pod.namespace: openwebui-system
-              cnpg.io/cluster: openwebui-database-cluster
+            matchExpressions:
+              - key: cnpg.io/cluster
+                operator: In
+                values: [openwebui-database-cluster, openwebui-db5]
         toPorts:
           - ports:
               - port: "5432"
