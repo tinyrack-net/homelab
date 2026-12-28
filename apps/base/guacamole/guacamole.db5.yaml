@@ -56,14 +56,14 @@ spec:
       owner: guacamole
       secret:
         name: guacamole-database-user-secret
-      source: original
+      source: current-archive
   externalClusters:
-  - name: original
+  - name: current-archive
     plugin:
       name: barman-cloud.cloudnative-pg.io
       parameters:
-        barmanObjectName: guacamole-database-backup-store-pg18
-        serverName: guacamole-database-pg18
+        barmanObjectName: guacamole-db5-store
+        serverName: guacamole-db5-pg18
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup

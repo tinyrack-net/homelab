@@ -73,11 +73,15 @@ git push
 ```
 
 CNPG manifests that declare `bootstrap.recovery` (bifrost, bookorbit, davinci-resolve,
-devenv, forgejo, issuary, mathesar, n8n, openwebui, personal-data) recreate their databases
+devenv, forgejo, guacamole, issuary, mathesar, n8n, openwebui, personal-data) recreate their databases
 from S3 when Flux applies the application manifests; clusters still declared
 with `bootstrap.initdb` come up empty after a rebuild and need a manual
 restore. Verify CNPG recovery before allowing external traffic, then check
 Flux, certificates, ingress, storage, and core application data.
+
+Guacamole recovery must use `guacamole-db5-store` (`database-18-db5`,
+server `guacamole-db5-pg18`) for both recovery and WAL archiving. The legacy
+`database-18` archive predates cutover; never use it for automatic recovery.
 
 devenv keeps its state (users, environments, SSH host keys, tokens) in the CNPG
 cluster `devenv-database-cluster` (`bootstrap.recovery` from
