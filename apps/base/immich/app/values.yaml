@@ -70,6 +70,7 @@ machine-learning:
   enabled: true
   controllers:
     main:
+      replicas: 0
       strategy: RollingUpdate
       rollingUpdate:
         surge: "0"
@@ -91,6 +92,7 @@ machine-learning:
       enabled: true
       type: persistentVolumeClaim
       size: 10Gi
+      retain: true
       accessMode: ReadWriteOnce
       storageClass: longhorn-strict-local
 
