@@ -29,7 +29,6 @@ immich:
 server:
   controllers:
     main:
-      replicas: 0
       strategy: RollingUpdate
       rollingUpdate:
         surge: "0"
