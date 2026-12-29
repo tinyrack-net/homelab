@@ -66,6 +66,7 @@ metadata:
   name: personal-data-database-cluster
   namespace: personal-data-system
   annotations:
+    cnpg.io/hibernation: "on"
     cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
   instances: 1

@@ -32,6 +32,7 @@ metadata:
   name: devenv-database-cluster
   namespace: devenv-system
   annotations:
+    cnpg.io/hibernation: "on"
     cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
   instances: 1

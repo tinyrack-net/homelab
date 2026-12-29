@@ -56,6 +56,7 @@ metadata:
   name: davinci-resolve-database-cluster
   namespace: davinci-resolve-system
   annotations:
+    cnpg.io/hibernation: "on"
     cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
   instances: 1
