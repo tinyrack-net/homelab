@@ -33,7 +33,7 @@ specs:
             matchExpressions:
               - key: cnpg.io/cluster
                 operator: In
-                values: [openwebui-db5, openwebui-db5b]
+                values: [openwebui-db5b]
         toPorts:
           - ports:
               - port: "5432"
@@ -119,7 +119,7 @@ specs:
       matchExpressions:
         - key: cnpg.io/cluster
           operator: In
-          values: [openwebui-db5, openwebui-db5b]
+          values: [openwebui-db5b]
     ingress:
       - fromEndpoints:
           - matchLabels:
@@ -144,7 +144,7 @@ specs:
             matchExpressions:
               - key: cnpg.io/cluster
                 operator: In
-                values: [openwebui-db5, openwebui-db5b]
+                values: [openwebui-db5b]
         toPorts:
           - ports:
               - port: "5432"
@@ -158,7 +158,7 @@ specs:
             matchExpressions:
               - key: cnpg.io/cluster
                 operator: In
-                values: [openwebui-db5, openwebui-db5b]
+                values: [openwebui-db5b]
         toPorts:
           - ports:
               - port: "5432"
