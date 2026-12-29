@@ -84,6 +84,44 @@ spec:
       source: davinci-resolve-database-recovery-source
 ---
 apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: resolve-check5
+  namespace: davinci-resolve-system
+spec:
+  postgresql:
+    pg_hba:
+      - host all all all reject
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-bookworm@sha256:6669f2fdbc344beb60d307e7aa0a343c510183ac49fd13db8d161d294ed5e141
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: davinci-resolve-database-backup-store-pg18-check5-230b
+        serverName: davinci-resolve-database-pg18-check5-230b
+  storage:
+    pvcTemplate:
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 5Gi
+      storageClassName: longhorn-strict-local
+      volumeMode: Filesystem
+  externalClusters:
+    - name: davinci-resolve-database-recovery-source
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: davinci-resolve-database-backup-store-pg18
+          serverName: davinci-resolve-database-pg18
+
+  bootstrap:
+    recovery:
+      source: davinci-resolve-database-recovery-source
+---
+apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
 metadata:
   name: davinci-resolve-backup
