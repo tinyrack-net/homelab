@@ -33,7 +33,6 @@ metadata:
   name: mathesar-database-cluster
   namespace: mathesar-system
   annotations:
-    cnpg.io/hibernation: "on"
     cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
   instances: 1
