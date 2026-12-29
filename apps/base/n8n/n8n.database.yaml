@@ -30,6 +30,7 @@ metadata:
   name: n8n-db10
   namespace: n8n-system
   annotations:
+    cnpg.io/hibernation: "on"
     cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
   instances: 1
