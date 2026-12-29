@@ -73,7 +73,7 @@ git push
 ```
 
 CNPG manifests that declare `bootstrap.recovery` (bifrost, bookorbit, davinci-resolve,
-devenv, forgejo, grafana, guacamole, issuary, mathesar, n8n, nextcloud, openwebui, personal-data) recreate their databases
+devenv, forgejo, grafana, guacamole, issuary, mathesar, n8n, nextcloud, openwebui, outline, personal-data) recreate their databases
 from S3 when Flux applies the application manifests; clusters still declared
 with `bootstrap.initdb` come up empty after a rebuild and need a manual
 restore. Verify CNPG recovery before allowing external traffic, then check
