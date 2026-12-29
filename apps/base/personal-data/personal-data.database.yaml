@@ -24,6 +24,102 @@ spec:
       compression: gzip
       maxParallel: 8
 ---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: pd-archive5-ca3e761
+  namespace: personal-data-system
+spec:
+  retentionPolicy: 30d
+  configuration:
+    destinationPath: s3://tinyrack-homelab/apps/personal-data/database-18-pd-archive5-ca3e761
+    endpointURL: https://storage.intranet.winetree94.com
+    s3Credentials:
+      region:
+        name: tinyrack-homelab-s3-secret
+        key: AWS_REGION
+      accessKeyId:
+        name: tinyrack-homelab-s3-secret
+        key: AWS_ACCESS_KEY_ID
+      secretAccessKey:
+        name: tinyrack-homelab-s3-secret
+        key: AWS_SECRET_ACCESS_KEY
+    data:
+      compression: gzip
+    wal:
+      compression: gzip
+      maxParallel: 8
+---
+# Roles:
+# - personal:  owner of the personal database. Mathesar connects as this role
+#              (configured in the Mathesar web UI, not in a manifest).
+# - mcp_agent: login role for DBHub (Bifrost stdio MCP client dbhub_personal,
+#              apps/base/bifrost/mcp-dbhub; its password is also sealed into
+#              bifrost-system/bifrost-mcp-secrets, so rotating it means
+#              resealing both). It is a member of personal and its
+#              session role defaults to personal, so objects an agent creates
+#              are owned by personal and stay editable in Mathesar. Revoke MCP
+#              access by disabling this role alone.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: personal-data-database-cluster
+  namespace: personal-data-system
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie@sha256:37fdeea29a4d3ed14570f719488ba55bd21e8975eaea864be5ce74d25a9a13de
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: pd-archive5-ca3e761
+  storage:
+    pvcTemplate:
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 5Gi
+      storageClassName: longhorn-strict-local
+      volumeMode: Filesystem
+  managed:
+    roles:
+      - name: mcp_agent
+        ensure: present
+        login: true
+        inherit: true
+        inRoles:
+          - personal
+        passwordSecret:
+          name: personal-data-database-mcp-secret
+        comment: DBHub agent access (session role defaults to personal)
+  externalClusters:
+    - name: personal-data-database-recovery-source
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: personal-data-database-backup-store
+          serverName: personal-data-database-cluster
+  # Initialised on 2026-10-28 with initdb, which also ran:
+  #   CREATE ROLE mcp_agent NOLOGIN; GRANT personal TO mcp_agent;
+  #   ALTER ROLE mcp_agent SET role = 'personal';
+  # (the managed role above then adopted mcp_agent). Those settings are part
+  # of the backups, so a recreated cluster restores them from Barman.
+  bootstrap:
+    recovery:
+      source: personal-data-database-recovery-source
+      database: personal
+      owner: personal
+      secret:
+        name: personal-data-database-owner-secret
+---
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
