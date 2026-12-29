@@ -30,7 +30,6 @@ metadata:
   name: forgejo-db5
   namespace: forgejo-system
   annotations:
-    cnpg.io/hibernation: "on"
     cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
   instances: 1
