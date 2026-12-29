@@ -2,7 +2,7 @@
 # Files live in VersityGW S3 (primary object storage); the PVC keeps app code,
 # config.php, instanceid, apps and themes only.
 
-replicaCount: 1
+replicaCount: 0
 
 # Pin the image by digest. Docker Official Images rebuild the same tag when
 # the PHP base image gets security fixes, and with IfNotPresent a bare tag never
