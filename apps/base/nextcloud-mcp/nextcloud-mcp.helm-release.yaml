@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: nextcloud-mcp-server
-      version: "0.107.13"
+      version: "0.107.28"
       sourceRef:
         kind: HelmRepository
         name: nextcloud-mcp-repository
