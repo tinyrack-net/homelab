@@ -4,7 +4,7 @@ metadata:
   name: n8n-task-runner
   namespace: n8n-system
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: n8n-task-runner
@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: n8n-task-runner
-          image: n8nio/runners:3.5.8@sha256:a4b841247de752e89214de5ccc6f8cfff59000ebbd3541cf3f28c03898d17fa6
+          image: n8nio/runners:3.7.6@sha256:1f05131bfb134baeb44e393528e178e5d3e85457fa1b47312c089198035f0c44
           resources:
             requests:
               cpu: "100m"
