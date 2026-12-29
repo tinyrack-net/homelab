@@ -24,59 +24,32 @@ spec:
       compression: gzip
       maxParallel: 8
 ---
-apiVersion: postgresql.cnpg.io/v1
-kind: Cluster
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
 metadata:
-  name: bookorbit-database-cluster
+  name: bookorbit-archive-99266bf3
   namespace: bookorbit-system
-  annotations:
-    cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
-  instances: 1
-  # The standard image ships pgvector, which BookOrbit requires.
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie@sha256:37fdeea29a4d3ed14570f719488ba55bd21e8975eaea864be5ce74d25a9a13de
-  resources:
-    requests:
-      cpu: 100m
-      memory: 256Mi
-    limits:
-      cpu: "1"
-      memory: 1Gi
-  plugins:
-    - name: barman-cloud.cloudnative-pg.io
-      isWALArchiver: true
-      parameters:
-        barmanObjectName: bookorbit-database-backup-store
-  storage:
-    pvcTemplate:
-      accessModes:
-        - ReadWriteOnce
-      resources:
-        requests:
-          storage: 10Gi
-      storageClassName: longhorn-strict-local
-      volumeMode: Filesystem
-  externalClusters:
-    - name: bookorbit-database-recovery-source
-      plugin:
-        name: barman-cloud.cloudnative-pg.io
-        parameters:
-          barmanObjectName: bookorbit-database-backup-store
-          serverName: bookorbit-database-cluster
-  # Initialised with initdb on 2026-11-15; a recreated cluster restores from
-  # the Barman backups instead of starting empty.
-  bootstrap:
-    recovery:
-      source: bookorbit-database-recovery-source
-      database: bookorbit
-      owner: bookorbit
-      secret:
-        name: bookorbit-database-user-secret
+  retentionPolicy: 30d
+  configuration:
+    destinationPath: s3://tinyrack-homelab/apps/bookorbit/database-18-5gi-99266bf3
+    endpointURL: https://storage.intranet.winetree94.com
+    s3Credentials:
+      region:
+        name: tinyrack-homelab-s3-secret
+        key: AWS_REGION
+      accessKeyId:
+        name: tinyrack-homelab-s3-secret
+        key: AWS_ACCESS_KEY_ID
+      secretAccessKey:
+        name: tinyrack-homelab-s3-secret
+        key: AWS_SECRET_ACCESS_KEY
+    data:
+      compression: gzip
+    wal:
+      compression: gzip
+      maxParallel: 8
 ---
-# BookOrbit runs CREATE EXTENSION IF NOT EXISTS for these on every start as
-# the non-superuser owner, so they must already exist. The juicefs schema
-# holds the JuiceFS metadata of the library volume, so the database backups
-# cover both the reading data and the file index.
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
 metadata:
@@ -89,18 +62,18 @@ spec:
   cluster:
     name: bookorbit-database-cluster
   schemas:
-    - name: juicefs
-      owner: bookorbit
-      ensure: present
+  - name: juicefs
+    owner: bookorbit
+    ensure: present
   extensions:
-    - name: uuid-ossp
-      ensure: present
-    - name: pg_trgm
-      ensure: present
-    - name: unaccent
-      ensure: present
-    - name: vector
-      ensure: present
+  - name: uuid-ossp
+    ensure: present
+  - name: pg_trgm
+    ensure: present
+  - name: unaccent
+    ensure: present
+  - name: vector
+    ensure: present
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
@@ -108,11 +81,11 @@ metadata:
   name: bookorbit-backup
   namespace: bookorbit-system
 spec:
-  suspend: true
-  schedule: "0 0 12 * * *"  # daily 21:00 KST, before borgmatic (WAL keeps PITR)
+  schedule: 0 0 12 * * *
   backupOwnerReference: self
   method: plugin
   pluginConfiguration:
     name: barman-cloud.cloudnative-pg.io
   cluster:
     name: bookorbit-database-cluster
+  suspend: true
