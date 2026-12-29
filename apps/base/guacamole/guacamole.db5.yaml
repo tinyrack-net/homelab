@@ -27,8 +27,6 @@ spec:
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  annotations:
-    cnpg.io/hibernation: "on"
   name: guacamole-db5
   namespace: guacamole-system
 spec:
