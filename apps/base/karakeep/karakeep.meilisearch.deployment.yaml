@@ -4,7 +4,7 @@ metadata:
   name: karakeep-meilisearch
   namespace: karakeep-system
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: meilisearch
