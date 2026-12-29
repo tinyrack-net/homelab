@@ -54,11 +54,3 @@ spec:
         - ports:
             - port: "8443"
               protocol: TCP
-    - fromEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: davinci-resolve-system
-            cnpg.io/cluster: resolve-check5
-      toPorts:
-        - ports:
-            - port: "8443"
-              protocol: TCP
