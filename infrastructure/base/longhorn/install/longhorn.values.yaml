@@ -17,7 +17,7 @@ defaultSettings:
   # PVC replicas were rejected as "insufficient storage". 150% keeps the
   # reservation (real free space guard) while allowing thin volumes to commit.
   storageOverProvisioningPercentage: 150
-  concurrentAutomaticEngineUpgradePerNodeLimit: 1
+  concurrentAutomaticEngineUpgradePerNodeLimit: 0
   storageReservedPercentageForDefaultDisk: 15
   guaranteedInstanceManagerCPU: 5
 defaultBackupStore:
