@@ -58,6 +58,9 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: bookorbit-system
             cnpg.io/cluster: bookorbit-database-cluster
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: bookorbit-system
+            cnpg.io/cluster: bookorbit-check-99266bf3
       toPorts:
         - ports:
             - port: "8443"
