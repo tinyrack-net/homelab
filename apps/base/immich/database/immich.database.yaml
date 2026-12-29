@@ -104,7 +104,7 @@ spec:
     plugin:
       name: barman-cloud.cloudnative-pg.io
       parameters:
-        barmanObjectName: immich-database-backup-store
+        barmanObjectName: immich-archive-ced246
         serverName: immich-database-cluster
 ---
 apiVersion: postgresql.cnpg.io/v1
@@ -138,7 +138,6 @@ metadata:
   name: immich-backup
   namespace: immich-system
 spec:
-  suspend: true
   schedule: "0 0 12 * * *"  # daily 21:00 KST, before borgmatic (WAL keeps PITR)
   backupOwnerReference: self
   method: plugin
