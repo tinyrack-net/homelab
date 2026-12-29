@@ -62,3 +62,9 @@ spec:
         - ports:
             - port: "8443"
               protocol: TCP
+  ingressDeny:
+    - fromEntities: [all]
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP

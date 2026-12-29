@@ -22,6 +22,7 @@ spec:
     remediation:
       retries: 0
   values:
+    replicaCount: 0
     environments:
       namespace: devenv
       createNamespace: false

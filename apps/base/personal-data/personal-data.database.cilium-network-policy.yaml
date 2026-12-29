@@ -9,7 +9,7 @@ specs:
         io.cilium.k8s.namespace.labels.networking.tinyrack.net/isolation: enabled
         k8s:io.kubernetes.pod.namespace: personal-data-system
         cnpg.io/cluster: personal-data-database-cluster
-    ingress:
+    ingressDeny:
       # Database clients. Grant new clients here, in the namespace that owns
       # the data, rather than in the client's namespace.
       - fromEndpoints:
@@ -24,6 +24,7 @@ specs:
           - ports:
               - port: "5432"
                 protocol: TCP
+    ingress:
       - fromEndpoints:
           - matchLabels:
               k8s:io.kubernetes.pod.namespace: cnpg-system

@@ -70,6 +70,7 @@ metadata:
   name: devenv-backup
   namespace: devenv-system
 spec:
+  suspend: true
   schedule: "0 0 12 * * *"  # daily 21:00 KST, before borgmatic (WAL keeps PITR)
   backupOwnerReference: self
   immediate: true
