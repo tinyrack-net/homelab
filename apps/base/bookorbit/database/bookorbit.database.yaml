@@ -56,7 +56,6 @@ metadata:
   name: bookorbit-database-cluster
   namespace: bookorbit-system
   annotations:
-    cnpg.io/hibernation: "on"
     cnpg.io/skipEmptyWalArchiveCheck: enabled
 spec:
   instances: 1
