@@ -21,8 +21,8 @@ spec:
     - kustomize:
         images:
           - name: ghcr.io/cbcoutinho/nextcloud-mcp-server
-            newTag: 0.266.1
-            digest: sha256:420b80dc271f8018ce2236b9e0c1f8840b060ce55907ef34116ac95b4607456c
+            newTag: 0.282.1
+            digest: sha256:3c71f5617f356b70fb335b1ce2d1de160fa340e63b9d9f725cf56db3809975a5
   valuesFrom:
     - kind: ConfigMap
       name: nextcloud-mcp-values
