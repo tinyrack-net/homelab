@@ -58,6 +58,9 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: outline-system
             cnpg.io/cluster: outline-database-cluster
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: outline-system
+            cnpg.io/cluster: outline-check-783be2
       toPorts:
         - ports:
             - port: "8443"
