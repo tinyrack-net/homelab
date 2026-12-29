@@ -1,8 +1,6 @@
 apiVersion: redis.redis.opstreelabs.in/v1beta2
 kind: Redis
 metadata:
-  annotations:
-    redis.opstreelabs.in/skip-reconcile: "true"
   name: searxng-redis
   namespace: searxng-system
 spec:
