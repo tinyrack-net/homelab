@@ -19,6 +19,9 @@ spec:
             k8s:io.kubernetes.pod.namespace: immich-system
             cnpg.io/cluster: immich-database-cluster
         - matchLabels:
+            k8s:io.kubernetes.pod.namespace: immich-system
+            cnpg.io/cluster: immich-check-ced246
+        - matchLabels:
             k8s:io.kubernetes.pod.namespace: kube-system
             app.kubernetes.io/name: juicefs-mount
       toPorts:
