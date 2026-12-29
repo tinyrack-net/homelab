@@ -28,3 +28,15 @@ spec:
     - kind: ConfigMap
       name: immich-values
       valuesKey: values.yaml
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: apps
+              version: v1
+              kind: Deployment
+              name: immich-server
+            patch: |-
+              - op: replace
+                path: /spec/replicas
+                value: 0
