@@ -70,6 +70,7 @@ machine-learning:
   enabled: true
   controllers:
     main:
+      replicas: 0
       strategy: RollingUpdate
       rollingUpdate:
         surge: "0"
