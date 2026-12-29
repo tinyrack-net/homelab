@@ -23,3 +23,15 @@ spec:
     - kind: ConfigMap
       name: forgejo-values
       valuesKey: values.yaml
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: apps
+              version: v1
+              kind: Deployment
+              name: forgejo
+            patch: |-
+              - op: add
+                path: /spec/replicas
+                value: 0
