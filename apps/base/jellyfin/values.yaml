@@ -1,0 +1,55 @@
+replicaCount: 1
+deploymentStrategy:
+  type: Recreate
+serviceAccount:
+  automount: false
+podSecurityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  runAsNonRoot: true
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: [ALL]
+service:
+  type: ClusterIP
+persistence:
+  config:
+    existingClaim: jellyfin-config
+    readOnly: false
+  media:
+    type: nfs
+    nfsServer: 10.132.245.8
+    nfsPath: /Jellyfin
+    readOnly: true
+  cache:
+    enabled: false
+# Transcodes use Jellyfin's default /cache/transcodes under the ephemeral cache.
+volumes:
+  - name: transcodes
+    emptyDir:
+      sizeLimit: 30Gi
+volumeMounts:
+  - name: transcodes
+    mountPath: /cache/transcodes
+jellyfin:
+  env:
+    - name: TZ
+      value: Asia/Seoul
+    - name: JELLYFIN_CACHE_DIR
+      value: /cache
+resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi
+    ephemeral-storage: 2Gi
+  limits:
+    cpu: '4'
+    memory: 4Gi
+    ephemeral-storage: 42Gi
+metrics:
+  enabled: true

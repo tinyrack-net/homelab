@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - config.pvc.yaml
+  - jellyfin.helm-release.yaml
+  - jellyfin.cilium-network-policy.yaml
+  # Enable only after initial administrator setup:
+  # - public.yaml
+configMapGenerator:
+  - name: jellyfin-values
+    namespace: jellyfin-system
+    files: [values.yaml]
+    options:
+      disableNameSuffixHash: true
+      labels:
+        reconcile.fluxcd.io/watch: Enabled

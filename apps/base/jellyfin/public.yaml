@@ -1,0 +1,40 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: jellyfin
+  namespace: jellyfin-system
+  annotations:
+    kubernetes.io/ingress.class: traefik-external
+spec:
+  entryPoints: [websecure]
+  routes:
+    - match: Host(`media.winetree94.com`) && !PathPrefix(`/metrics`) && !PathPrefix(`/Startup`)
+      kind: Rule
+      services:
+        - name: jellyfin
+          port: 8096
+  tls:
+    secretName: letsencrypt-cert
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: route-jellyfin
+  namespace: traefik-external-system
+  labels:
+    networking.tinyrack.net/owner: jellyfin
+  annotations:
+    networking.tinyrack.net/hosts: media.winetree94.com
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: traefik
+  egress:
+    - toServices:
+        - k8sService:
+            namespace: jellyfin-system
+            serviceName: jellyfin
+      toPorts:
+        - ports:
+            - port: "8096"
+              protocol: TCP

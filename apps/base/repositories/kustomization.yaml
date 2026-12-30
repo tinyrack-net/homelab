@@ -7,3 +7,4 @@ resources:
   - nextcloud-mcp.yaml
   - collabora.yaml
   - forgejo.yaml
+  - jellyfin.yaml

@@ -31,3 +31,4 @@ resources:
   - devenv.yaml
   - unum.yaml
   - prompter.yaml
+  - jellyfin.yaml
