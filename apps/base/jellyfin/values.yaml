@@ -111,3 +111,29 @@ extraInitContainers:
           </GroupMappingConfig></GroupMappings>
         </PluginConfiguration>''')
             tmp.rename(config)
+
+        # Manage only our CSS block; preserve Jellyfin and the SSO plugin's branding.
+        import xml.etree.ElementTree as ET
+        branding = Path('/config/config/branding.xml')
+        if branding.is_file():
+            tree = ET.parse(branding)
+            css = tree.find('CustomCss')
+            if css is not None:
+                start, end = '/* media-sso:start */', '/* media-sso:end */'
+                before = css.text or ''
+                prefix, marker, rest = before.partition(start)
+                if not marker or end in rest:
+                    suffix = rest.partition(end)[2] if marker else ''
+                    rules = '''
+        #loginPage .manualLoginForm,
+        #loginPage .visualLoginForm,
+        #loginPage .btnManual,
+        #loginPage .btnForgotPassword,
+        #loginPage .btnSelectServer { display: none !important; }
+        '''
+                    css.text = prefix.rstrip() + '\n' + start + rules + end + suffix
+                    if css.text != before:
+                        tmp = branding.with_suffix('.css-tmp')
+                        tree.write(tmp, encoding='utf-8', xml_declaration=True)
+                        tmp.chmod(branding.stat().st_mode & 0o777)
+                        tmp.replace(branding)
