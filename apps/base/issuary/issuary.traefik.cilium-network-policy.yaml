@@ -18,6 +18,9 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: guacamole-system
             app: guacamole
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: jellyfin-system
+            app.kubernetes.io/name: jellyfin
         # Nextcloud resolves auth.winetree94.com to the internal
         # traefik-external LoadBalancer when running OIDC discovery/token calls.
         - matchLabels:

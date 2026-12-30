@@ -316,6 +316,15 @@ clients:
       - refresh_token
     scope: openid profile email offline_access
     skip_consent: true
+  # Jellyfin SSO: public client, authorization code + S256 PKCE. All Issuary users.
+  - id: jellyfin
+    name: Jellyfin
+    client_id: jellyfin
+    redirect_uris: [https://media.winetree94.com/sso/oidc/callback/issuary]
+    response_types: [code]
+    grant_types: [authorization_code]
+    scope: openid profile email
+    skip_consent: true
   - id: assistant
     name: Assistant
     client_id: assistant

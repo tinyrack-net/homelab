@@ -53,3 +53,61 @@ resources:
     ephemeral-storage: 42Gi
 metrics:
   enabled: true
+# Pin the SSO binary. Seed the writable XML once: it also stores account links.
+extraInitContainers:
+  - name: install-sso
+    image: python:3.15-alpine@sha256:f45f653bdb4fe612ace86462b88f185fbcd54d2a000bff80be87fc09e1605732
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop: [ALL]
+    volumeMounts:
+      - name: config
+        mountPath: /config
+    command: [python, -c]
+    args:
+      - |
+        from pathlib import Path
+        import hashlib, io, urllib.request, zipfile
+        base = Path('/config/plugins')
+        dest = base / 'SSO Authentication_1.12.26.0'
+        url = 'https://github.com/be-nj/jellyfin-sso/releases/download/v1.12.26/jellyfin-sso_1.12.26.0.zip'
+        digest = '0a3dd63434ba0da6da934dc8932aad0bbb3327fec66339400e4d081ed83edc43'
+        if not dest.exists():
+            with urllib.request.urlopen(url, timeout=45) as response:
+                data = response.read(32*1024*1024)
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError('Unexpected SSO archive digest')
+            stage = Path('/config/.sso-1.12.26.0')
+            stage.mkdir(exist_ok=True)
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                for item in archive.namelist():
+                    if Path(item).name != item or not item.endswith('.dll'):
+                        raise ValueError('Unexpected archive member')
+                    (stage / item).write_bytes(archive.read(item))
+            stage.rename(dest)
+        if not (dest/'Jellyfin.Plugin.Sso.dll').is_file():
+            raise ValueError('SSO assembly missing')
+        config = base/'configurations'/'Jellyfin.Plugin.Sso.xml'
+        config.parent.mkdir(exist_ok=True)
+        if not config.exists():
+            tmp = config.with_suffix('.seed')
+            tmp.write_text('''<PluginConfiguration>
+          <PublicAddress>https://media.winetree94.com</PublicAddress>
+          <PreserveAdminPermissions>true</PreserveAdminPermissions>
+          <AllowSelfServiceLinking>true</AllowSelfServiceLinking>
+          <AddLoginButtonToBranding>true</AddLoginButtonToBranding>
+          <Providers><ProviderConfig>
+            <Id>issuary</Id><Name>Issuary</Name><Enabled>true</Enabled>
+            <Authority>https://auth.winetree94.com</Authority>
+            <ClientId>jellyfin</ClientId><ClientType>Public</ClientType>
+            <CreateAccounts>true</CreateAccounts><ManagePermissions>true</ManagePermissions>
+            <GroupsClaim>iss</GroupsClaim>
+          </ProviderConfig></Providers>
+          <GroupMappings><GroupMappingConfig>
+            <Group>https://auth.winetree94.com</Group>
+            <ProviderIds><string>issuary</string></ProviderIds>
+            <AllLibraries>true</AllLibraries><IsAdministrator>false</IsAdministrator>
+          </GroupMappingConfig></GroupMappings>
+        </PluginConfiguration>''')
+            tmp.rename(config)

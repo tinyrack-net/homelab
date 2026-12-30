@@ -5,8 +5,8 @@ resources:
   - config.pvc.yaml
   - jellyfin.helm-release.yaml
   - jellyfin.cilium-network-policy.yaml
-  # Enable only after initial administrator setup:
-  # - public.yaml
+  # Limit ingress to the owner desktop until SSO account linking is confirmed.
+  - public.yaml
 configMapGenerator:
   - name: jellyfin-values
     namespace: jellyfin-system

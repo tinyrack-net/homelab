@@ -10,6 +10,8 @@ spec:
   routes:
     - match: Host(`media.winetree94.com`) && !PathPrefix(`/metrics`) && !PathPrefix(`/Startup`)
       kind: Rule
+      middlewares:
+        - name: jellyfin-setup
       services:
         - name: jellyfin
           port: 8096
@@ -38,3 +40,12 @@ spec:
         - ports:
             - port: "8096"
               protocol: TCP
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: jellyfin-setup
+  namespace: jellyfin-system
+spec:
+  ipAllowList:
+    sourceRange: [10.132.247.31/32]
