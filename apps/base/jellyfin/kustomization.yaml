@@ -5,7 +5,7 @@ resources:
   - config.pvc.yaml
   - jellyfin.helm-release.yaml
   - jellyfin.cilium-network-policy.yaml
-  # Limit ingress to the owner desktop until SSO account linking is confirmed.
+  # Issuary-linked accounts use the SSO provider. AuthenticateByName also exchanges SSO one-time credentials.
   - public.yaml
 configMapGenerator:
   - name: jellyfin-values
