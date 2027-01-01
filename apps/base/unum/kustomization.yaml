@@ -4,6 +4,7 @@ resources:
 - namespace.yaml
 - unum-oidc.secret.yaml
 - unum-database.yaml
+- unum-single.yaml
 - unum-network.yaml
 - unum-db-core.secret.yaml
 - unum-db-hub.secret.yaml
