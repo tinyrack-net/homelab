@@ -278,6 +278,7 @@ metadata:
   name: unum
   namespace: flux-system
 spec:
+  suspend: true
   interval: 10m
   sourceRef:
     kind: GitRepository
