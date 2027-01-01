@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
       - name: core
-        image: ghcr.io/tinyrack-net/unum-server:0.1.47@sha256:d6806de907662777f43c70f5a54294b57e40deb32d7c349419f68859e9577f4a # {"$imagepolicy": "flux-system:unum-server"}
+        image: ghcr.io/tinyrack-net/unum-server:0.1.48@sha256:f3f99bcccddc0b21cc1344fa690dec899b0730eaa73d4789d7f879e7477bdbe1 # {"$imagepolicy": "flux-system:unum-server"}
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
@@ -36,21 +36,11 @@ spec:
         env:
         - name: BROWSER_CDP_URL
           value: http://browser:9222
-        - name: HUB_DATABASE_URL
-          valueFrom:
-            secretKeyRef:
-              name: unum-hub
-              key: HUB_DATABASE_URL
         - name: HUB_INITIAL_TOKEN
           valueFrom:
             secretKeyRef:
               name: unum-pairing
               key: token
-        - name: VAULT_DATABASE_URL
-          valueFrom:
-            secretKeyRef:
-              name: unum-vault
-              key: VAULT_DATABASE_URL
         - name: VAULT_KEY_FILE
           value: /run/keys/master.key
         - name: CORE_FILES_S3_BUCKET
@@ -61,8 +51,8 @@ spec:
         - name: DATABASE_URL
           valueFrom:
             secretKeyRef:
-              name: unum-core
-              key: DATABASE_URL
+              name: unum-single-app
+              key: uri
         - name: CORE_AUTH_MODE
           value: oidc
         - name: CORE_PUBLIC_URL
