@@ -45,9 +45,6 @@ spec:
   - toEndpoints:
     - matchLabels:
         k8s:io.kubernetes.pod.namespace: assistant-system
-        cnpg.io/cluster: unum-database-cluster
-    - matchLabels:
-        k8s:io.kubernetes.pod.namespace: assistant-system
         cnpg.io/cluster: unum-single
     toPorts:
     - ports:
