@@ -79,6 +79,24 @@ with `bootstrap.initdb` come up empty after a rebuild and need a manual
 restore. Verify CNPG recovery before allowing external traffic, then check
 Flux, certificates, ingress, storage, and core application data.
 
+Unum runs on `unum-single` in `assistant-system` (16 GiB, one database
+`core`, schemas `public`, `unum_hub` and `unum_vault`). For disaster recovery
+keep the app and image automation paused. **Do not start an empty `initdb`
+cluster in place of a restore.** Restore the latest verified base backup and WAL
+from `unum-database-backup-store-pg18`, server `unum-single-pg18`, into an
+isolated target. Use a distinct archive server name for a replacement writer.
+Restore the original Vault key and matching attachment store separately. Verify
+the three migration histories, OIDC, sessions, Vault and file access before
+switching traffic. The application uses the CNPG-generated `unum-single-app`
+connection, not separate Hub and Vault URLs.
+
+Legacy archives are not the active recovery source. Final backups for
+`assistant-database-pg18` (20270101T174043) and `unum-database-pg18`
+(20270101T174044) were restored and compared before the two old clusters
+were retired. The prior definitions are in Git at `468b81b`; no backup objects
+were purged from S3. The active store has a 30-day retention policy; retired
+prefixes may need a separate lifecycle review.
+
 Guacamole recovery must use `guacamole-db5-store` (`database-18-db5`,
 server `guacamole-db5-pg18`) for both recovery and WAL archiving. The legacy
 `database-18` archive predates cutover; never use it for automatic recovery.
