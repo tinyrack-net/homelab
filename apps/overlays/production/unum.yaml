@@ -4,6 +4,7 @@ metadata:
   name: assistant-production
   namespace: flux-system
 spec:
+  suspend: true
   interval: 30m0s
   path: ./apps/base/unum
   prune: true
