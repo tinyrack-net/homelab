@@ -98,7 +98,7 @@ were purged from S3. The active store has a 30-day retention policy; retired
 prefixes may need a separate lifecycle review.
 
 Guacamole recovery must use `guacamole-db5-store` (`database-18-db5`,
-server `guacamole-db5-pg18`) for both recovery and WAL archiving. The legacy
+server `guacamole-db5-pg19`) for both recovery and WAL archiving. The legacy
 `database-18` archive predates cutover; never use it for automatic recovery.
 
 devenv keeps its state (users, environments, SSH host keys, tokens) in the CNPG
