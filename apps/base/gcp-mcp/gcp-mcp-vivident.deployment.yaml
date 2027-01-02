@@ -63,7 +63,7 @@ spec:
         # supergateway exposes the stdio gcloud MCP over Streamable HTTP at
         # /mcp and requires the shared API key (Bearer or X-API-Key).
         - name: gcp-mcp
-          image: gcr.io/google.com/cloudsdktool/google-cloud-cli:595.0.0-alpine@sha256:1c4f909980db18d97fef6a0891d0244c2a9d4aaefa38e66fc7f146ea293d67ec
+          image: gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-alpine@sha256:8fb992c4b791d5dd4d24d4ffabdcc0c30ebaed05b058ae6a4b02b6f2d3b00914
           imagePullPolicy: IfNotPresent
           command:
             - node
