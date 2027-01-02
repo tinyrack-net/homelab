@@ -5,17 +5,25 @@ metadata:
   namespace: assistant-system
 spec:
   bootstrap:
-    initdb:
+    recovery:
+      source: production-recovery
       database: core
       owner: core
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-bookworm@sha256:6669f2fdbc344beb60d307e7aa0a343c510183ac49fd13db8d161d294ed5e141
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-bookworm@sha256:dad86ff20ec356a58f653192af33c16d02813aad8d6b749fc3e658dcce5a0034
   instances: 1
+  externalClusters:
+    - name: production-recovery
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: unum-database-backup-store-pg18
+          serverName: unum-single-pg19
   plugins:
   - isWALArchiver: true
     name: barman-cloud.cloudnative-pg.io
     parameters:
       barmanObjectName: unum-database-backup-store-pg18
-      serverName: unum-single-pg18
+      serverName: unum-single-pg19
   storage:
     pvcTemplate:
       accessModes:
