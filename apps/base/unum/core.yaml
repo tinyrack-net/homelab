@@ -4,7 +4,7 @@ metadata:
   name: core
   namespace: assistant-system
 spec:
-  replicas: 1
+  replicas: 0
   strategy:
     type: Recreate
   selector:
@@ -90,5 +90,6 @@ metadata:
 spec:
   selector:
     app: core
+    maintenance: blocked
   ports:
   - port: 7000
