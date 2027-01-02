@@ -3,8 +3,8 @@ name: renovate
 # Renovate is the scheduled dependency updater for this repository.
 #
 # Scheduling ownership: the *when* lives in `renovate.json5`
-# (`schedule: ['before 6am on saturday']`, Asia/Seoul). This workflow only
-# provides the trigger and runs daily, so one of those daily runs always lands
+# (`schedule: ['* * * * 6']`, Asia/Seoul). This workflow only
+# provides the daily trigger. A full Saturday allows delayed runs to land
 # inside that window. Do not add a second schedule to `renovate.json5` -- keeping
 # a single owner is what makes runs predictable.
 #
@@ -17,7 +17,7 @@ name: renovate
 on:
   schedule:
     # 18:00 UTC daily == 03:00 Asia/Seoul, which is inside the
-    # "before 6am on saturday" window on Friday UTC / Saturday KST.
+    # Saturday window on Friday UTC / Saturday KST.
     - cron: '0 18 * * *'
   workflow_dispatch:
     inputs:

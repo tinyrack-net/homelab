@@ -5,7 +5,7 @@
     ':semanticCommitTypeAll(chore)',
   ],
   timezone: 'Asia/Seoul',
-  schedule: ['before 6am on saturday'],
+  schedule: ['* * * * 6'],
   minimumReleaseAge: '3 days',
   prConcurrentLimit: 5,
   automerge: false,
@@ -24,7 +24,7 @@
     {
       customType: 'regex',
       description: 'CloudNativePG PostgreSQL operand images',
-      managerFilePatterns: ['/apps/base/.+\\.database\\.yaml$/'],
+      managerFilePatterns: ['/(?:^|/)(?:apps|infrastructure)/base/.+\\.ya?ml$/'],
       matchStrings: [
         'imageName: (?<depName>[^\\s:]+):(?<currentValue>[^\\s@]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?',
       ],
@@ -99,6 +99,8 @@
       description: 'Keep Flux image automation authoritative for first-party images',
       matchPackageNames: [
         'ghcr.io/tinyrack-net/proxer',
+        'ghcr.io/tinyrack-net/bookorbit-korean-provider',
+        'ghcr.io/tinyrack-net/prompter',
         'ghcr.io/tinyrack-net/issuary',
         'ghcr.io/tinyrack-net/unum-server',
         'ghcr.io/tinyrack-net/unum-browser',

@@ -72,18 +72,27 @@ git commit -m "chore: resume applications after cluster recovery"
 git push
 ```
 
-CNPG manifests that declare `bootstrap.recovery` (bifrost, bookorbit, davinci-resolve,
-devenv, forgejo, grafana, guacamole, immich, issuary, mathesar, n8n, nextcloud, openwebui, outline, personal-data) recreate their databases
-from S3 when Flux applies the application manifests; clusters still declared
-with `bootstrap.initdb` come up empty after a rebuild and need a manual
-restore. Verify CNPG recovery before allowing external traffic, then check
-Flux, certificates, ingress, storage, and core application data.
+All 17 production CNPG clusters run PostgreSQL 19 and declare `bootstrap.recovery`.
+Use the `externalClusters` source and matching Barman `serverName` in each
+manifest. The storage prefix may still include `18`; the active server name
+ends in `-pg19`. Never restore a physical PG18 backup directly into PG19.
+Keep writers, workers and scheduled jobs stopped until recovery is verified.
+For a restore test use a separate cluster name, no production WAL archiver,
+and isolated network policies. Check the backup ID, end WAL, table counts,
+sequences, extensions and application readiness before reconnecting clients.
+
+The `retain18-*-0102` clusters are offline-from-applications recovery copies
+from the 2027-01-02 cutovers, not current replicas. Preserve their PVCs and
+isolation policies. They do not include writes made after the cutovers.
+Immich uses the PG19 build of pgsty VectorChord 1.5.0 and pgvector 0.8.7.
+Verify both `clip_index` and `face_index` with Immich's configured probe count,
+and check JuiceFS metadata and media mounts separately.
 
 Unum runs on `unum-single` in `assistant-system` (16 GiB, one database
 `core`, schemas `public`, `unum_hub` and `unum_vault`). For disaster recovery
 keep the app and image automation paused. **Do not start an empty `initdb`
 cluster in place of a restore.** Restore the latest verified base backup and WAL
-from `unum-database-backup-store-pg18`, server `unum-single-pg18`, into an
+from `unum-database-backup-store-pg18`, server `unum-single-pg19`, into an
 isolated target. Use a distinct archive server name for a replacement writer.
 Restore the original Vault key and matching attachment store separately. Verify
 the three migration histories, OIDC, sessions, Vault and file access before
@@ -166,7 +175,7 @@ delegates the primary Pod network to Cilium.
 
 Renovate **is running** via `.github/workflows/renovate.yml` and keeps a
 `Dependency Dashboard` issue open. The workflow only supplies the trigger: the
-schedule itself lives in `renovate.json5` (`before 6am on saturday`, Asia/Seoul),
+schedule itself lives in `renovate.json5` (`* * * * 6` (all Saturday), Asia/Seoul),
 so that file is the single owner of *when* runs happen. Do not add a second
 schedule in the workflow.
 
@@ -230,7 +239,7 @@ moving on.
 
 | Manager | Files |
 |---|---|
-| CloudNativePG operands | `apps/base/**/*.database.yaml` (`imageName:`) |
+| CloudNativePG operands | YAML under `apps/base` and `infrastructure/base` (`imageName:`) |
 | OT Redis operands | `apps/base/**/*.redis.yaml` (`quay.io/opstree/redis:`) |
 | K3s Plan version | `infrastructure/base/k3s-upgrade/k3s-server-plan.yaml` |
 | CloudNativePG + Barman manifests | `infrastructure/base/cloudnative-pg/kustomization.yaml` |
