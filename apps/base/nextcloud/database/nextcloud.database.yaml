@@ -29,11 +29,9 @@ kind: Cluster
 metadata:
   name: nextcloud-db10
   namespace: nextcloud-system
-  annotations:
-    cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-bookworm@sha256:6669f2fdbc344beb60d307e7aa0a343c510183ac49fd13db8d161d294ed5e141
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-bookworm@sha256:dad86ff20ec356a58f653192af33c16d02813aad8d6b749fc3e658dcce5a0034
   resources:
     requests:
       cpu: 250m
@@ -46,7 +44,7 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: nextcloud-db10-store
-        serverName: nextcloud-db10
+        serverName: nextcloud-db10-pg19
   storage:
     pvcTemplate:
       accessModes:
@@ -62,7 +60,7 @@ spec:
         name: barman-cloud.cloudnative-pg.io
         parameters:
           barmanObjectName: nextcloud-db10-store
-          serverName: nextcloud-db10
+          serverName: nextcloud-db10-pg19
   bootstrap:
     recovery:
       source: nextcloud-recovery
