@@ -90,6 +90,5 @@ metadata:
 spec:
   selector:
     app: core
-    maintenance: blocked
   ports:
   - port: 7000
