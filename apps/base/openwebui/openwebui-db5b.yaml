@@ -28,18 +28,16 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: openwebui-db5b
-  annotations:
-    cnpg.io/skipEmptyWalArchiveCheck: "enabled"
   namespace: openwebui-system
 spec:
   instances: 1
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-bookworm@sha256:6669f2fdbc344beb60d307e7aa0a343c510183ac49fd13db8d161d294ed5e141
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-bookworm@sha256:dad86ff20ec356a58f653192af33c16d02813aad8d6b749fc3e658dcce5a0034
   plugins:
   - name: barman-cloud.cloudnative-pg.io
     isWALArchiver: true
     parameters:
       barmanObjectName: openwebui-db5b-store
-      serverName: openwebui-db5b-pg18
+      serverName: openwebui-db5b-pg19
   storage:
     pvcTemplate:
       accessModes:
@@ -55,7 +53,7 @@ spec:
       name: barman-cloud.cloudnative-pg.io
       parameters:
         barmanObjectName: openwebui-db5b-store
-        serverName: openwebui-db5b-pg18
+        serverName: openwebui-db5b-pg19
   enableSuperuserAccess: true
   superuserSecret:
     name: openwebui-database-superuser-secret
