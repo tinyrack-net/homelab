@@ -43,12 +43,12 @@ deployment:
         sizeLimit: 32Mi
   initContainers:
     - name: fetch-crowdsec-plugin
-      image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+      image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
       env:
         - name: PLUGIN_VERSION
-          value: "1.8.1"
+          value: "1.8.5"
         - name: PLUGIN_SHA256
-          value: 4d9a5cc702ef9aadeb00954ed2c8db7d09cadf26ddec9766ebb1238b47429757
+          value: aad878b5a1ff9e2e6dd1258748b57479a50ba39b03558598ffff13d0a69829ad
       command:
         - sh
         - -c
