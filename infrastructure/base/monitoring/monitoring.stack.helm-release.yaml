@@ -4,7 +4,6 @@ metadata:
   name: monitoring-stack
   namespace: monitoring-system
 spec:
-  postRenderers: [{"kustomize": {"patches": [{"target": {"kind": "Deployment", "name": "monitoring-grafana"}, "patch": "[{\"op\": \"add\", \"path\": \"/spec/replicas\", \"value\": 0}]"}]}}]
   interval: 15m
   timeout: 15m
   releaseName: monitoring
