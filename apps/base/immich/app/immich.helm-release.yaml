@@ -4,6 +4,7 @@ metadata:
   name: immich
   namespace: immich-system
 spec:
+  postRenderers: [{"kustomize": {"patches": [{"target": {"kind": "Deployment", "name": "immich-server"}, "patch": "[{\"op\": \"add\", \"path\": \"/spec/replicas\", \"value\": 0}]"}]}}]
   interval: 5m
   timeout: 15m
   releaseName: immich
