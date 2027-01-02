@@ -20,7 +20,7 @@ websocket:
       tag: 7.4.12-alpine3.21@sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b
 terminals:
   enabled: false
-replicaCount: 1
+replicaCount: 0
 # Open WebUI migrates its schema on startup and does not support mixed-version
 # replicas. Stop every old pod before any new one starts. This keeps the
 # RollingUpdate type because server-side apply cannot clear the defaulted
