@@ -4,7 +4,6 @@ metadata:
   name: devenv
   namespace: devenv-system
 spec:
-  postRenderers: [{"kustomize": {"patches": [{"target": {"kind": "Deployment", "name": "devenv"}, "patch": "[{\"op\": \"add\", \"path\": \"/spec/replicas\", \"value\": 0}]"}]}}]
   interval: 5m
   timeout: 5m
   releaseName: devenv
