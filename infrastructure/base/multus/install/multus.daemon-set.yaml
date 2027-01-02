@@ -27,18 +27,23 @@ spec:
           effect: NoExecute
       initContainers:
         - name: install-secondary-cni-plugins
-          image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+          image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
           command:
             - /bin/sh
             - -ec
             - |
               archive=/tmp/cni-plugins.tgz
-              wget -qO "$archive" https://github.com/containernetworking/plugins/releases/download/v1.9.1/cni-plugins-linux-amd64-v1.9.1.tgz
-              echo "b98f74a0f8522f0a83867178729c1aa70f2158f90c45a2ca8fa791db1c76b303  $archive" | sha256sum -c -
+              wget -qO "$archive" https://github.com/containernetworking/plugins/releases/download/v1.10.0/cni-plugins-linux-amd64-v1.10.0.tgz
+              echo "ce8603d6a1bd448efba5bd6dc44f38dce349f821aa57e1bb354b52628ebf1853  $archive" | sha256sum -c -
               tar -xzf "$archive" -C /tmp ./macvlan ./static ./dhcp ./sbr
-              rm -f /host-cni/macvlan /host-cni/static /host-cni/dhcp /host-cni/sbr
-              cp /tmp/macvlan /tmp/static /tmp/dhcp /tmp/sbr /host-cni/
-              chmod 0755 /host-cni/macvlan /host-cni/static /host-cni/dhcp /host-cni/sbr
+              for plugin in macvlan static dhcp sbr; do
+                cp "/tmp/$plugin" "/host-cni/.$plugin.new"
+                chmod 0755 "/host-cni/.$plugin.new"
+                test -x "/host-cni/.$plugin.new"
+              done
+              for plugin in macvlan static dhcp sbr; do
+                mv -f "/host-cni/.$plugin.new" "/host-cni/$plugin"
+              done
           securityContext:
             privileged: true
           volumeMounts:
@@ -67,7 +72,7 @@ spec:
         # symlink to /run that a -hostprefix can not follow), so the host
         # netns directory is mounted at both /run/netns and /var/run/netns.
         - name: cni-dhcp-daemon
-          image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+          image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
           command:
             - /bin/sh
             - -ec
