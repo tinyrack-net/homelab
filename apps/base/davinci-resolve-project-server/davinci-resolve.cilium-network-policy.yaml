@@ -62,6 +62,3 @@ spec:
         - ports:
             - port: "8443"
               protocol: TCP
-
----
-{"apiVersion": "cilium.io/v2", "kind": "CiliumNetworkPolicy", "metadata": {"name": "pg19-quiesce", "namespace": "davinci-resolve-system"}, "spec": {"endpointSelector": {"matchLabels": {"cnpg.io/cluster": "davinci-resolve-database-cluster"}}, "ingressDeny": [{"fromEntities": ["all"], "toPorts": [{"ports": [{"port": "5432", "protocol": "TCP"}]}]}]}}
