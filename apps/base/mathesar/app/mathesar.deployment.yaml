@@ -6,7 +6,7 @@ metadata:
   labels:
     app.kubernetes.io/name: mathesar
 spec:
-  replicas: 1
+  replicas: 0
   # Django migrations run on startup; never run two versions side by side.
   strategy:
     type: Recreate
