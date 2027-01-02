@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: nginx
-          image: ghcr.io/nginx/nginx-unprivileged:1.31.11-alpine@sha256:8f7dde828ae92704e384f0d03d15aad4e5aac6b21240b06fd3e6bcc097f1873a
+          image: ghcr.io/nginx/nginx-unprivileged:1.31.11-alpine@sha256:91ef99031c8597c197829080207d8c44cf057ec0f9bbd3b1bfe5824281b4900c
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

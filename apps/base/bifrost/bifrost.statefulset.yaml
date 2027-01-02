@@ -29,7 +29,7 @@ spec:
         # Sync config.json from the ConfigMap on every start. Runtime UI/API
         # edits live in the PostgreSQL config store (split source-of-truth mode).
         - name: init-config
-          image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+          image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
           command:
             - sh
             - -c
@@ -43,7 +43,7 @@ spec:
               mountPath: /app/data
         # Official Node.js Alpine image provides node and npx
         - name: init-tools-node
-          image: docker.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
+          image: docker.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
           command:
             - sh
             - -c
@@ -62,7 +62,7 @@ spec:
               mountPath: /tools
         # Official Astral uv Alpine image provides uv and uvx
         - name: init-tools-uv
-          image: ghcr.io/astral-sh/uv:alpine@sha256:14d8fbfc2f3c249911943790d7f287b1e13ca0dd7589fde92ff869898ce58b08
+          image: ghcr.io/astral-sh/uv:alpine@sha256:790caf542e4feafeaf2e0bfcd0167d41ab8ce2931b6f9e5aa7c600387555752c
           command:
             - sh
             - -c
@@ -74,7 +74,7 @@ spec:
               mountPath: /tools
       containers:
         - name: bifrost
-          image: docker.io/maximhq/bifrost:v2.9.1@sha256:f258ac001ad64e708be5b477f1648683cc1edc6dbe693aa48195a0526caa7fac
+          image: docker.io/maximhq/bifrost:v2.10.0@sha256:b10c0e416b5f893f12e9349bd6468cb9e98fd9c2ca24fdeaa1799c6c117b47fc
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
