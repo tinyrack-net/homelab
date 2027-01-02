@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: n8n-task-runner
-          image: n8nio/runners:3.7.6@sha256:1f05131bfb134baeb44e393528e178e5d3e85457fa1b47312c089198035f0c44
+          image: n8nio/runners:3.7.9@sha256:50b59dc50e2c07326c24805b42aff73be3021e584ba6ada21412814f1a360d36
           resources:
             requests:
               cpu: "100m"

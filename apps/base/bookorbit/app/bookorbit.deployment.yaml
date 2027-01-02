@@ -26,7 +26,7 @@ spec:
         # library root (owned by root when formatted) to the runtime user so
         # uploads, Book Dock imports and metadata write-back work.
         - name: library-permissions
-          image: ghcr.io/bookorbit/bookorbit:3.13.0@sha256:35efa51e56a50dc37df2d864da497395f3900cf8dd747ce8d8dc12e721b3d898
+          image: ghcr.io/bookorbit/bookorbit:3.14.0@sha256:7311c33f36776d505b85e865b7a79e34590bfc9bdba1c02e2b87ee817ea067e4
           imagePullPolicy: IfNotPresent
           command: ["sh", "-c", "chown 1000:1000 /books"]
           securityContext:
@@ -49,7 +49,7 @@ spec:
               mountPath: /books
       containers:
         - name: bookorbit
-          image: ghcr.io/bookorbit/bookorbit:3.13.0@sha256:35efa51e56a50dc37df2d864da497395f3900cf8dd747ce8d8dc12e721b3d898
+          image: ghcr.io/bookorbit/bookorbit:3.14.0@sha256:7311c33f36776d505b85e865b7a79e34590bfc9bdba1c02e2b87ee817ea067e4
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
