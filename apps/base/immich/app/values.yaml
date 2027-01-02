@@ -3,7 +3,7 @@ controllers:
     containers:
       main:
         image:
-          tag: v3.3.5
+          tag: v4.0.1
         env:
           DB_HOSTNAME: immich-database-cluster-rw.immich-system.svc.cluster.local
           DB_DATABASE_NAME: immich
@@ -40,7 +40,7 @@ server:
         main:
           image:
             repository: ghcr.io/immich-app/immich-server
-            tag: v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+            tag: v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
           resources:
             requests:
               cpu: 250m
@@ -52,7 +52,7 @@ server:
             OTEL_EXPORTER_OTLP_ENDPOINT: http://monitoring-trace-sampler.monitoring-system.svc.cluster.local:4318
             OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
             OTEL_SERVICE_NAME: immich
-            OTEL_RESOURCE_ATTRIBUTES: deployment.environment.name=production,service.version=3.3.5
+            OTEL_RESOURCE_ATTRIBUTES: deployment.environment.name=production,service.version=4.0.1
             OTEL_TRACES_SAMPLER: parentbased_always_on
             OTEL_SDK_DISABLED: "false"
           probes:
@@ -78,7 +78,7 @@ machine-learning:
         main:
           image:
             repository: ghcr.io/immich-app/immich-machine-learning
-            tag: v3.4.3@sha256:a8a8c972335745250e80b45d4bbaa5f011c3d66f17729f4ecb0ce9147d07525d
+            tag: v4.0.1@sha256:0d8d2f2fcb6da353f4b1ed033300f96748b4a22153bea0d7c47f95053637ccc5
           resources:
             requests:
               cpu: 100m
