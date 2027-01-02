@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: email-mcp
-          image: ghcr.io/codefuturist/email-mcp:0.6.0@sha256:c107b92371083ee8969ce65dc4ce9729da993e66a279ff96c467c09c8c41c7d3
+          image: ghcr.io/codefuturist/email-mcp:0.6.0@sha256:8fd424a30ca7f4cbad0bba4ae64fc4554223aa3e3e77ac0520c6f50798205385
           imagePullPolicy: IfNotPresent
           args:
             - http
